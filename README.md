@@ -143,7 +143,7 @@ reason shown, until the checkpoint for the selected model exists at
 To produce your own checkpoints, see [docs/kaggle-training.md](docs/kaggle-training.md) and the pipeline below.
 Viewer details: [docs/desktop.md](docs/desktop.md).
 
-Packaged Windows and Linux builds (attached to tagged releases) include PyTorch (CPU), nnU-Net and the trained
+Packaged Windows and Linux builds (attached to tagged releases; Windows also ships `OmniSeg-Setup.exe`, a regular installer) include PyTorch (CPU), nnU-Net and the trained
 checkpoints, so they run models out of the box; CPU inference is slow. The macOS build is a viewer only and needs
 nnU-Net installed separately (`nnUNetv2_predict` on `PATH`) with the `nnUNet_results` environment variable pointing at
 the checkpoints. The checkpoint note above applies to running from source.
