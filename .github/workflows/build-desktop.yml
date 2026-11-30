@@ -70,7 +70,7 @@ jobs:
         run: |
           command -v iscc >/dev/null || choco install innosetup -y --no-progress
           ISCC="$(command -v iscc || echo '/c/Program Files (x86)/Inno Setup 6/ISCC.exe')"
-          "$ISCC" "/DAppVersion=${GITHUB_REF_NAME#v}" installer/omniseg.iss
+          MSYS_NO_PATHCONV=1 "$ISCC" "/DAppVersion=${GITHUB_REF_NAME#v}" installer/omniseg.iss
           mv dist-installer/OmniSeg-Setup.exe OmniSeg-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
