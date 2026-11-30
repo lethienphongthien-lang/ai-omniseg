@@ -4,9 +4,13 @@ Kept separate from the Qt worker so the command-building logic (which task.json
 fields map to which nnU-Net CLI flags) can be tested without PySide6/VTK.
 """
 import os
+import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+FROZEN = bool(getattr(sys, 'frozen', False))
+# Packaged build: models live in <folder of the exe>/artifacts, not inside the bundle.
+REPO_ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parents[2]
+PREDICT_FLAG = '--nnunet-predict'
 
 
 def nnunet_env(root=REPO_ROOT):
@@ -24,7 +28,7 @@ def build_predict_command(task, input_dir, output_dir, save_probabilities=False)
     save_probabilities also writes <case>.npz with the softmax output (for the uncertainty map).
     """
     command = [
-        'nnUNetv2_predict',
+        *([sys.executable, PREDICT_FLAG] if FROZEN else ['nnUNetv2_predict']),
         '-d', str(task['nnunet_dataset_id']),
         '-c', task['nnunet_config'],
         '-f', str(task['fold']),
@@ -33,6 +37,7 @@ def build_predict_command(task, input_dir, output_dir, save_probabilities=False)
         '-tr', task['trainer'],
         '-p', task.get('plans', 'nnUNetPlans'),
         '-chk', task['checkpoint'],
+        *(['-npp', '0', '-nps', '0'] if FROZEN else []),
     ]
     if save_probabilities:
         command.append('--save_probabilities')

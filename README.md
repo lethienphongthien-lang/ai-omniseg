@@ -136,16 +136,17 @@ Layout: four viewports (Axial, Coronal, Sagittal, 3D) with corner annotations an
 middle-drag = pan. Keys: V W P Z M B E select tools, `[` `]` brush size, 1/2/3 layouts, Esc leaves 1×1.
 DICOM import needs `SimpleITK` (listed in `requirements-desktop.txt`).
 
-**The trained checkpoints are not in this repository or in the release.** The Run button stays locked, with the
+**The trained checkpoints are not in this repository** (they are bundled in the Windows/Linux release builds). The Run button stays locked, with the
 reason shown, until the checkpoint for the selected model exists at
 `artifacts/nnUNet_results/<dataset>/nnUNetTrainer_100epochs__nnUNetPlans__<config>/fold_0/checkpoint_final.pth`
 (together with that folder's `plans.json` and `dataset.json`). You can still open images and load masks without it.
 To produce your own checkpoints, see [docs/kaggle-training.md](docs/kaggle-training.md) and the pipeline below.
 Viewer details: [docs/desktop.md](docs/desktop.md).
 
-Packaged desktop builds (attached to tagged releases, about 0.8 GB unpacked) are viewers: to run a model they also
-need nnU-Net installed separately (`nnUNetv2_predict` on `PATH`) and the `nnUNet_results` environment variable
-pointing at the folder that holds the checkpoints.
+Packaged Windows and Linux builds (attached to tagged releases) include PyTorch (CPU), nnU-Net and the trained
+checkpoints, so they run models out of the box; CPU inference is slow. The macOS build is a viewer only and needs
+nnU-Net installed separately (`nnUNetv2_predict` on `PATH`) with the `nnUNet_results` environment variable pointing at
+the checkpoints. The checkpoint note above applies to running from source.
 
 ## Train your own model
 
