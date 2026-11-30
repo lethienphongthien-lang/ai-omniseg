@@ -37,7 +37,7 @@ def build_predict_command(task, input_dir, output_dir, save_probabilities=False)
         '-tr', task['trainer'],
         '-p', task.get('plans', 'nnUNetPlans'),
         '-chk', task['checkpoint'],
-        *(['-npp', '0', '-nps', '0'] if FROZEN else []),
+        *(['-device', 'cpu', '-npp', '0', '-nps', '0'] if FROZEN else []),
     ]
     if save_probabilities:
         command.append('--save_probabilities')
