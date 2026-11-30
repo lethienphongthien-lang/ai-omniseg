@@ -31,6 +31,7 @@ def build_predict_command(task, input_dir, output_dir, save_probabilities=False)
         '-i', str(input_dir),
         '-o', str(output_dir),
         '-tr', task['trainer'],
+        '-p', task.get('plans', 'nnUNetPlans'),
         '-chk', task['checkpoint'],
     ]
     if save_probabilities:
@@ -49,7 +50,7 @@ def build_predict_env(task, root=REPO_ROOT):
 def checkpoint_path(task, root=REPO_ROOT):
     """Where nnUNetv2_predict looks for task's checkpoint (caller's nnUNet_results wins)."""
     results = Path(os.environ.get('nnUNet_results') or nnunet_env(root)['nnUNet_results'])
-    run = f"{task['trainer']}__nnUNetPlans__{task['nnunet_config']}"
+    run = f"{task['trainer']}__{task.get('plans', 'nnUNetPlans')}__{task['nnunet_config']}"
     return results / task['nnunet_dataset_name'] / run / f"fold_{task['fold']}" / task['checkpoint']
 
 
