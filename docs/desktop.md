@@ -12,7 +12,7 @@ make desktop
 make desktop EXTRA="--file path/to/case.nii.gz --view 3d"
 ```
 
-The Makefile uses `~/venvs/ai` by default. Override with `VENV=/path/to/venv`.
+The Makefile uses `~/Dev/venvs/ai` by default. Override with `VENV=/path/to/venv`.
 
 ## Available
 

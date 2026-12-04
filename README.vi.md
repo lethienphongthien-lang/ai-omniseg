@@ -145,7 +145,7 @@ mục chứa checkpoint.
 
 ## Tự huấn luyện mô hình
 
-`make` in ra danh sách lệnh. Môi trường mặc định là `~/venvs/ai`; đổi bằng `VENV=/duong/dan/venv`.
+`make` in ra danh sách lệnh. Môi trường mặc định là `~/Dev/venvs/ai`; đổi bằng `VENV=/duong/dan/venv`.
 
 ```bash
 make doctor          # báo phiên bản nnU-Net / PyTorch / CUDA
