@@ -2,7 +2,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 # Override with: make doctor VENV=/path/to/another/environment
-VENV ?= $(HOME)/venvs/ai
+VENV ?= $(HOME)/Dev/venvs/ai
 PYTHON := $(VENV)/bin/python
 export PATH := $(VENV)/bin:$(PATH)
 
@@ -23,7 +23,7 @@ EXTRA ?=
 
 help:
 	@printf '%s\n' \
-	  'OmniSeg — phân đoạn ảnh y khoa đa mô hình, mặc định dùng ~/venvs/ai' \
+	  'OmniSeg — phân đoạn ảnh y khoa đa mô hình, mặc định dùng ~/Dev/venvs/ai' \
 	  '' \
 	  'make setup        Cài dependency nnU-Net vào venv có sẵn' \
 	  'make setup-dev    Cài dependency cho test' \

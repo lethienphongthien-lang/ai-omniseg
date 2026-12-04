@@ -150,7 +150,7 @@ the checkpoints. The checkpoint note above applies to running from source.
 
 ## Train your own model
 
-`make` prints the available commands. The default environment is `~/venvs/ai`; override it with `VENV=/path/to/venv`.
+`make` prints the available commands. The default environment is `~/Dev/venvs/ai`; override it with `VENV=/path/to/venv`.
 
 ```bash
 make doctor          # report nnU-Net / PyTorch / CUDA versions
