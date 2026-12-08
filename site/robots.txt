@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lethienphongthien-lang.github.io/omniseg/sitemap.xml
+Sitemap: https://lethienphongthien-lang.github.io/ai-omniseg/sitemap.xml
