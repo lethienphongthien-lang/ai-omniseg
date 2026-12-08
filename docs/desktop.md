@@ -47,7 +47,7 @@ The CPU-only CI tests cover volume processing without importing Qt. Desktop GUI 
 ## Licensing
 
 PySide6/Qt has its own licensing terms; consult the [Qt for Python licenses](https://doc.qt.io/qtforpython-6/licenses.html)
-when distributing a packaged application. It is not relicensed by this project's AGPL license.
+when distributing a packaged application. It is not relicensed by this project's license.
 
 On Linux, the app uses X11/XWayland for native VTK and its own Fusion theme. It never loads the GTK theme plugin
 (avoiding optional GTK/GSettings incompatibilities); when an xdg-desktop-portal service is running it uses the portal

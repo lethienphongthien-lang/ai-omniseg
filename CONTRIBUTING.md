@@ -15,5 +15,5 @@ Do not claim a model improvement without documenting the dataset version, patien
 metrics and limitations. Do not select settings using the held-out test set.
 
 Keep English and Vietnamese README instructions consistent when changing setup or commands.
-Contributions are licensed under AGPL-3.0-or-later. Follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Contributions are accepted under the terms of the OmniSeg Proprietary License (see [LICENSE](LICENSE)); contact the authors before contributing. Follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 Report vulnerabilities through [SECURITY.md](SECURITY.md).

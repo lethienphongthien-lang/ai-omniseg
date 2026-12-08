@@ -3,10 +3,10 @@
 **Tiếng Việt** · [English](README.md)
 
 [![CI](https://github.com/tranvanhuy-hichan/omniseg/actions/workflows/ci.yml/badge.svg)](https://github.com/tranvanhuy-hichan/omniseg/actions/workflows/ci.yml)
-[![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/license-proprietary-red)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB)
 
-**OmniSeg** là ứng dụng desktop mã nguồn mở kèm bộ khung huấn luyện cho **phân đoạn ảnh y khoa đa mô hình** trên
+**OmniSeg** là ứng dụng desktop kèm bộ khung huấn luyện cho **phân đoạn ảnh y khoa đa mô hình** trên
 thể tích NIfTI, dùng **nnU-Net v2 như một dependency**. Hiện có hai task đã huấn luyện: **u não trên MRI** và
 **u gan trên CT**, chọn bằng dropdown mô hình. Mỗi task là một thư mục trong [`tasks/`](tasks/README.md), nên thêm
 vùng cơ thể hay modality mới không cần sửa app. Đây là phần mềm nghiên cứu, không phải công cụ chẩn đoán lâm sàng,
@@ -211,7 +211,7 @@ Dataset không được đóng kèm và giữ điều khoản riêng.
   algorithm database: a patient specific anatomical and medical image database*, IRCAD, Strasbourg, France, Tech.
   Rep. (2010).
 
-Code gốc dùng [AGPL-3.0-or-later](LICENSE). Các dependency giữ giấy phép riêng (nnU-Net là Apache-2.0); xem
+Code gốc theo [Giấy phép độc quyền OmniSeg](LICENSE) (bảo lưu mọi quyền). Các dependency giữ giấy phép riêng (nnU-Net là Apache-2.0); xem
 [LICENSE](LICENSE) và [thông báo bên thứ ba](THIRD_PARTY_NOTICES.md). Hãy trích dẫn nnU-Net khi công bố công trình
 dựa trên nó:
 

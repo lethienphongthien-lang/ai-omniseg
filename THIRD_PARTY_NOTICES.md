@@ -1,7 +1,7 @@
 # Third-party notices
 
 This repository does not vendor nnU-Net code or redistribute pretrained weights or datasets.
-Original project files are licensed AGPL-3.0-or-later. Dependency licenses remain separate.
+Original project files are under the OmniSeg Proprietary License (see LICENSE). Dependency licenses remain separate.
 
 - **nnU-Net v2** — Helmholtz Imaging / upstream contributors; Apache-2.0.
   https://github.com/MIC-DKFZ/nnUNet

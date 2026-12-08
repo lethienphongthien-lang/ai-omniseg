@@ -10,7 +10,7 @@ This is the dataset selected for this project's first baseline, not a claim of t
 - Public downloadable MRI volumes, masks and a documented channel order.
 - 484 labeled training cases, suitable for case-level cross-validation.
 - Four registered MRI sequences per case; useful for segmentation and a later 3D viewer.
-- Data metadata specifies **CC-BY-SA 4.0**, separate from the project's AGPL code license.
+- Data metadata specifies **CC-BY-SA 4.0**, separate from the project's license.
 
 Sources: [challenge](https://medicaldecathlon.com/),
 [dataset paper](https://doi.org/10.1038/s41467-022-30695-9),
