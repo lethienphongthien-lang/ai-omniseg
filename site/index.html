@@ -149,7 +149,9 @@ ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:
 ol.steps b{color:var(--text)}
 .dl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .dl .card.main{border-color:var(--accent)}
-.dl .btn{margin-top:14px}
+.dl .card{display:flex;flex-direction:column}
+.dl .card p{margin-bottom:16px}
+.dl .btn{margin-top:auto;display:block;width:100%}
 .road{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .road ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
 .road li{margin:6px 0}
@@ -204,7 +206,6 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   .card{padding:18px}
   .seg{padding:20px;gap:16px;margin-bottom:16px}
   .seg h3{font-size:19px}
-  .dl .btn{display:block;width:100%}
   table{font-size:13.5px}
   th,td{padding:9px 10px}
   .tablewrap table{min-width:560px}
