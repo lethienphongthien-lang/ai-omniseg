@@ -3,10 +3,10 @@
 [Tiếng Việt](README.vi.md) · **English**
 
 [![CI](https://github.com/tranvanhuy-hichan/omniseg/actions/workflows/ci.yml/badge.svg)](https://github.com/tranvanhuy-hichan/omniseg/actions/workflows/ci.yml)
-[![License: Proprietary](https://img.shields.io/badge/license-proprietary-red)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB)
 
-**OmniSeg** is a desktop viewer and training scaffold for **multi-model medical image
+**OmniSeg** is an open-source desktop viewer and training scaffold for **multi-model medical image
 segmentation** on NIfTI volumes, built on **nnU-Net v2 as a dependency**. It currently ships two trained
 tasks, **brain tumour (MRI)** and **liver tumour (CT)**, selectable from a model dropdown. Each task is a folder
 under [`tasks/`](tasks/README.md), so a new body region or modality is added without changing the app.
@@ -214,7 +214,7 @@ Datasets are not bundled and keep their own terms.
   that license (non-commercial use, attribution). Soler et al., *3D image reconstruction for comparison of algorithm
   database: a patient specific anatomical and medical image database*, IRCAD, Strasbourg, France, Tech. Rep. (2010).
 
-Original project code is under the **OmniSeg Proprietary License** (all rights reserved; see [LICENSE](LICENSE)). Dependencies keep their own licenses (nnU-Net is Apache-2.0);
+Original project code is licensed **MIT**. Dependencies keep their own licenses (nnU-Net is Apache-2.0);
 see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Please cite nnU-Net when publishing work
 based on it:
 

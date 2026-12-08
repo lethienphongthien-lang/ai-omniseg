@@ -15,7 +15,8 @@ trained-model performance — no checkpoint has been trained for this task yet.
   slower-converging, lower-confidence model until more data or augmentation
   is added.
 - Single CT channel; simpler input than brain tumour's four MRI sequences.
-- Data metadata specifies **CC-BY-SA 4.0**, separate from the project's license.
+- Data metadata specifies **CC-BY-SA 4.0**, separate from the project's MIT
+  code license.
 
 Sources: [challenge](https://medicaldecathlon.com/),
 [dataset paper](https://doi.org/10.1038/s41467-022-30695-9),

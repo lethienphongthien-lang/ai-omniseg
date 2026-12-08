@@ -1,46 +1,21 @@
-OmniSeg Proprietary License
+MIT License
 
-Copyright (c) 2026 OmniSeg authors. All rights reserved.
+Copyright (c) 2026 OmniSeg authors
 
-1. Ownership. OmniSeg (source code, documentation, website, user interface,
-   build scripts and the packaged applications) is the property of its
-   authors. No right is granted except as stated in this license.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-2. Evaluation use. You may download and run the released OmniSeg builds on
-   your own computer, free of charge, for personal, educational and
-   non-commercial research and evaluation purposes.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-3. Restrictions. Without prior written permission from the authors you may
-   not: (a) copy, modify, translate or create derivative works of OmniSeg;
-   (b) redistribute, sublicense, sell, rent or host OmniSeg, in source or
-   binary form; (c) use OmniSeg in a commercial product or service, or for
-   any commercial purpose; (d) remove or alter copyright or attribution
-   notices; (e) reverse engineer OmniSeg, except where applicable law
-   expressly allows it despite this restriction.
-
-4. Third-party components. OmniSeg uses third-party software (for example
-   nnU-Net, PyTorch, PySide6/Qt, VTK, NiBabel, NumPy), which remain under
-   their own licenses; see THIRD_PARTY_NOTICES.md. Datasets and model
-   weights are subject to the terms of their providers (for example the
-   Medical Segmentation Decathlon, CC BY-SA 4.0, and 3D-IRCADb-01,
-   CC BY-NC-ND 4.0). This license does not change those terms.
-
-5. Earlier versions. Versions of OmniSeg that were published before this
-   license took effect under the GNU Affero General Public License v3 remain
-   available to those who received them under the terms they were received
-   under. This license applies to all versions and changes published after
-   that date.
-
-6. Not a medical device. OmniSeg is research software. It is not a medical
-   device, has no clinical validation, and must not be used for diagnosis or
-   to make treatment decisions.
-
-7. No warranty. OMNISEG IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-   EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR
-   PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR
-   ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF OMNISEG.
-
-8. Termination. This license ends automatically if you breach it.
-
-For permissions, partnerships or commercial licensing, contact the authors:
-phantrungkien112010@gmail.com
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
