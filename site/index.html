@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniSeg – Hệ thống AI hỗ trợ phân đoạn ảnh MRI/CT, nhanh, riêng tư, không cần internet</title>
-<meta name="description" content="OmniSeg: phần mềm AI tự động phân đoạn u não (MRI) và u gan (CT), xem 3D, đo thể tích, xuất báo cáo. Chạy offline, dữ liệu bệnh nhân không rời khỏi máy. Cho bác sĩ, bệnh viện, sinh viên y và nhà nghiên cứu.">
-<meta name="keywords" content="phân đoạn ảnh y khoa, phân đoạn u não, phân đoạn u gan, AI chẩn đoán hình ảnh, nnU-Net, MRI, CT, NIfTI, DICOM, đo thể tích khối u, phần mềm chạy offline, medical image segmentation">
-<meta name="author" content="OmniSeg">
+<title>OmniSeg – Phần mềm AI phân đoạn u não MRI và u gan CT, chạy offline trên máy tính</title>
+<meta name="description" content="OmniSeg là phần mềm máy tính phân đoạn u não (MRI) và u gan (CT) bằng nnU-Net: xem 3D, đo thể tích, sửa mask, xuất báo cáo. Chạy offline, ảnh không rời khỏi máy. Bản tải về là bộ khung không kèm checkpoint; bạn nhập mô hình riêng của mình.">
+<meta name="keywords" content="phân đoạn ảnh y khoa, phân đoạn u não, phân đoạn u gan, AI chẩn đoán hình ảnh, nnU-Net, MRI, CT, NIfTI, DICOM, đo thể tích khối u, phần mềm chạy offline, nhập checkpoint nnU-Net, medical image segmentation, OmniSeg">
+<meta name="author" content="Nhóm OmniSeg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://lethienphongthien-lang.github.io/ai-omniseg/">
 <meta name="theme-color" content="#0b1b2b">
@@ -23,15 +23,16 @@ document.documentElement.setAttribute('data-theme',t)})();
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OmniSeg">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="OmniSeg – Hệ thống AI hỗ trợ phân đoạn ảnh MRI/CT, nhanh và riêng tư">
-<meta property="og:description" content="Phân đoạn u não và u gan bằng AI, xem 3D, đo đạc và xuất báo cáo ngay trên máy tính. Dữ liệu không rời khỏi máy.">
+<meta property="og:title" content="OmniSeg – Phần mềm AI phân đoạn u não MRI và u gan CT, chạy offline">
+<meta property="og:description" content="Xem 3D, đo thể tích, sửa mask và xuất báo cáo ngay trên máy tính. Tải bộ khung, nhập checkpoint mô hình của bạn. Dữ liệu không rời khỏi máy.">
 <meta property="og:url" content="https://lethienphongthien-lang.github.io/ai-omniseg/">
 <meta property="og:image" content="https://lethienphongthien-lang.github.io/ai-omniseg/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ảnh chụp giao diện OmniSeg phân đoạn u não trên MRI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OmniSeg – Hệ thống AI hỗ trợ phân đoạn ảnh MRI/CT, không cần internet">
-<meta name="twitter:description" content="Phần mềm AI phân đoạn u não, u gan; dữ liệu ở lại trên máy bạn.">
+<meta name="twitter:title" content="OmniSeg – Phần mềm AI phân đoạn u não MRI và u gan CT, chạy offline">
+<meta name="twitter:description" content="Bộ khung phần mềm phân đoạn ảnh y khoa, nhập checkpoint nnU-Net của bạn; dữ liệu ở lại trên máy.">
 <meta name="twitter:image" content="https://lethienphongthien-lang.github.io/ai-omniseg/img/og.jpg">
 
 <script type="application/ld+json">
@@ -45,7 +46,21 @@ document.documentElement.setAttribute('data-theme',t)})();
       "applicationSubCategory": "Medical image segmentation (research)",
       "operatingSystem": "Windows, Linux, macOS",
       "inLanguage": "vi",
-      "description": "Phần mềm AI phân đoạn u não (MRI) và u gan (CT), xem 3D, đo thể tích, xuất mask, mesh và báo cáo. Chạy offline trên máy tính cá nhân. Sản phẩm thử nghiệm, không phải thiết bị y tế.",
+      "description": "Phần mềm phân đoạn u não (MRI) và u gan (CT) bằng nnU-Net, xem 3D, đo thể tích, xuất mask, mesh và báo cáo. Chạy offline trên máy tính cá nhân. Bản tải về không kèm checkpoint; người dùng nhập mô hình của mình. Sản phẩm thử nghiệm, không phải thiết bị y tế.",
+      "publisher": { "@id": "https://lethienphongthien-lang.github.io/ai-omniseg/#org" },
+      "offers": [
+        { "@type": "Offer", "name": "Phần mềm OmniSeg (bộ khung, không kèm checkpoint)", "price": "0", "priceCurrency": "VND", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Checkpoint mô hình (u não hoặc u gan), mỗi mô hình một file .pth", "price": "1000000", "priceCurrency": "VND", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Gói hai mô hình, giảm 10%", "price": "1800000", "priceCurrency": "VND", "availability": "https://schema.org/InStock" }
+      ],
+      "softwareRequirements": "Windows, Linux (đã gồm PyTorch CPU và nnU-Net); macOS chỉ xem ảnh và mask",
+      "featureList": [
+        "Phân đoạn u não (MRI 4 kênh) và u gan (CT) bằng nnU-Net v2, sau khi nhập checkpoint",
+        "Xem 4 khung nhìn và 3D, mở NIfTI và DICOM",
+        "Sửa mask, đo thể tích và đường kính, Dice/IoU, bản đồ không chắc chắn",
+        "Xuất mask, mesh, báo cáo CSV/JSON",
+        "Chạy offline, dữ liệu không rời khỏi máy"
+      ],
       "url": "https://lethienphongthien-lang.github.io/ai-omniseg/",
       "downloadUrl": "https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest",
       "screenshot": "https://lethienphongthien-lang.github.io/ai-omniseg/img/omniseg-brain-segmentation.webp",
@@ -56,16 +71,26 @@ document.documentElement.setAttribute('data-theme',t)})();
       ]
     },
     {
+      "@type": "Organization",
+      "@id": "https://lethienphongthien-lang.github.io/ai-omniseg/#org",
+      "name": "Nhóm OmniSeg",
+      "url": "https://lethienphongthien-lang.github.io/ai-omniseg/"
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "OmniSeg có dùng để chẩn đoán được không?",
           "acceptedAnswer": { "@type": "Answer", "text": "Không. OmniSeg là sản phẩm thử nghiệm, chưa được thẩm định lâm sàng và không phải thiết bị y tế. Không dùng kết quả để chẩn đoán hay quyết định điều trị." } },
         { "@type": "Question", "name": "Dữ liệu bệnh nhân có bị gửi lên mạng không?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Không. OmniSeg chạy hoàn toàn trên máy của bạn, mô hình AI được đóng gói sẵn trong bộ cài nên không cần gửi ảnh lên máy chủ nào." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Không. OmniSeg chạy hoàn toàn trên máy của bạn, phần mềm không gửi ảnh lên máy chủ nào. Bản tải về không kèm checkpoint; bạn nhập mô hình ngay trong ứng dụng." } },
         { "@type": "Question", "name": "OmniSeg phân đoạn được những loại ảnh nào?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hiện có hai mô hình: u não trên MRI 4 kênh (FLAIR, T1w, T1gd, T2w) và u gan trên CT. Định dạng đầu vào là NIfTI hoặc thư mục DICOM." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Phần mềm hỗ trợ hai bài toán: u não trên MRI 4 kênh (FLAIR, T1w, T1gd, T2w) và u gan trên CT. Cần nhập checkpoint tương ứng để chạy phân đoạn. Định dạng đầu vào là NIfTI hoặc thư mục DICOM." } },
+        { "@type": "Question", "name": "Tải về đã có sẵn mô hình AI chưa?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Chưa. Bản tải về chỉ gồm phần mềm và môi trường chạy (PyTorch CPU, nnU-Net), không kèm checkpoint. Bạn bấm nút “Nhập mô hình” trong ứng dụng và chọn file checkpoint .pth. Phần mềm tự kiểm tra file có khớp mô hình đang chọn không. Chưa có checkpoint vẫn mở được ảnh và nạp mask." } },
+        { "@type": "Question", "name": "Giá bao nhiêu?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Phần mềm tải về miễn phí. Mỗi file checkpoint (một mô hình) giá 1.000.000 VND; mua từ hai mô hình trở lên được giảm 10%, tức cả hai mô hình hiện có là 1.800.000 VND. Huấn luyện mô hình riêng theo yêu cầu được báo giá theo từng dự án." } },
         { "@type": "Question", "name": "Cần GPU không?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Không bắt buộc. Bộ cài chạy trên CPU nhưng chậm hơn. Với GPU NVIDIA, một ca u não mất khoảng 20 giây trên laptop RTX 3050 4 GB." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Không bắt buộc. Phần mềm chạy trên CPU nhưng chậm hơn. Với GPU NVIDIA, một ca u não mất khoảng 20 giây trên laptop RTX 3050 4 GB." } },
         { "@type": "Question", "name": "Độ chính xác của OmniSeg là bao nhiêu?",
           "acceptedAnswer": { "@type": "Answer", "text": "Chưa có đánh giá toàn khối hay trên dữ liệu ngoài. Chỉ có pseudo-Dice trong lúc huấn luyện (u não 0,73 đến 0,87; gan 0,96; ung thư gan 0,77). Vì vậy kết quả AI luôn cần người có chuyên môn kiểm tra." } },
         { "@type": "Question", "name": "OmniSeg khác gì dịch vụ AI trên đám mây?",
@@ -151,6 +176,19 @@ ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16p
 ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--muted)}
 ol.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:800;color:var(--accent);margin-bottom:4px}
 ol.steps b{color:var(--text)}
+.price-grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.price-grid{grid-template-columns:1fr}}
+.card.price{padding:20px 18px}
+.card.price{display:flex;flex-direction:column}
+.card.price.main{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card.price .tag{min-height:20px}
+.card.price h3{margin:0 0 10px;min-height:1.4em}
+.price .amount{font-size:26px;font-weight:800;color:var(--text);margin-bottom:12px}
+.price .amount{min-height:64px}
+.price .amount small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.price ul{margin:0 0 20px;padding-left:20px;color:var(--muted);font-size:15.5px}
+.price .btn{margin-top:auto;display:block}
 .dl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .dl .card.main{border-color:var(--accent)}
 .dl .card{display:flex;flex-direction:column}
@@ -235,6 +273,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
       <a href="#tinh-nang">Tính năng</a>
       <a href="#so-sanh">So sánh</a>
       <a href="#mo-hinh">Mô hình AI</a>
+      <a href="#bang-gia">Bảng giá</a>
       <a href="#lo-trinh">Lộ trình</a>
       <a href="#faq">Hỏi đáp</a>
     </nav>
@@ -243,7 +282,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   </div>
   <div class="navbar-mobile">
     <div class="wrap">
-      <a href="#van-de">Vấn đề</a><a href="#khach-hang">Khách hàng</a><a href="#tinh-nang">Tính năng</a><a href="#so-sanh">So sánh</a><a href="#mo-hinh">Mô hình</a><a href="#tai-ve">Tải về</a><a href="#lo-trinh">Lộ trình</a><a href="#faq">Hỏi đáp</a>
+      <a href="#van-de">Vấn đề</a><a href="#khach-hang">Khách hàng</a><a href="#tinh-nang">Tính năng</a><a href="#so-sanh">So sánh</a><a href="#mo-hinh">Mô hình</a><a href="#tai-ve">Tải về</a><a href="#bang-gia">Bảng giá</a><a href="#lo-trinh">Lộ trình</a><a href="#faq">Hỏi đáp</a>
     </div>
   </div>
 </header>
@@ -252,16 +291,16 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 
 <div class="hero">
   <div class="wrap">
-    <h1>Hệ thống AI hỗ trợ phân đoạn ảnh MRI/CT, <em>nhanh, riêng tư, không cần internet</em></h1>
-    <p class="lead">OmniSeg tự động khoanh vùng u não và u gan trên ảnh MRI/CT, cho xem 3D, đo thể tích và xuất báo cáo, trong một phần mềm cài như ứng dụng bình thường. Không cần internet, không cần gửi ảnh bệnh nhân lên máy chủ nào.</p>
+    <h1>Phân đoạn u não MRI và u gan CT <em>ngay trên máy tính, không cần internet</em></h1>
+    <p class="lead">OmniSeg khoanh vùng u não và u gan trên ảnh MRI/CT, cho xem 3D, đo thể tích, sửa mask và xuất báo cáo. Tải bộ khung miễn phí, nhập file checkpoint (.pth) của mô hình bạn cần. Ảnh bệnh nhân không rời khỏi máy.</p>
     <div class="cta">
-      <a class="btn" href="#tai-ve">Tải về cho Windows</a>
-      <a class="btn ghost" href="#khach-hang">Dành cho ai?</a>
+      <a class="btn" href="#tai-ve">Tải bộ khung miễn phí</a>
+      <a class="btn ghost" href="#bang-gia">Xem bảng giá</a>
     </div>
     <p class="small">Sản phẩm thử nghiệm, không phải thiết bị y tế. Kết quả AI luôn cần người có chuyên môn kiểm tra.</p>
     <div class="strip">
       <div><b>Offline 100%</b>Dữ liệu ở lại trên máy</div>
-      <div><b>Cài là chạy</b>Mô hình AI đóng gói sẵn</div>
+      <div><b>Nhập file .pth</b>Một nút trong ứng dụng</div>
       <div><b>nnU-Net</b>Phương pháp chuẩn của cộng đồng</div>
       <div><b>NIfTI + DICOM</b>Mở, kéo thả, xuất kết quả</div>
     </div>
@@ -424,7 +463,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
         <tr><th>Tự động khoanh vùng</th><td>Không, vẽ từng lát</td><td>Có</td><td>Có</td><td class="us">Có</td></tr>
         <tr><th>Sửa kết quả ngay trên giao diện</th><td>Có</td><td>Tùy dịch vụ</td><td>Cần phần mềm khác</td><td class="us">Có, tích hợp sẵn</td></tr>
         <tr><th>Cần biết lập trình / dòng lệnh</th><td>Không</td><td>Không</td><td>Có</td><td class="us">Không</td></tr>
-        <tr><th>Có sẵn mô hình, cài là chạy</th><td>Không áp dụng</td><td>Có</td><td>Không, tự huấn luyện</td><td class="us">Có (u não, u gan)</td></tr>
+        <tr><th>Có sẵn mô hình, cài là chạy</th><td>Không áp dụng</td><td>Có</td><td>Không, tự huấn luyện</td><td class="us">Không, tự nhập checkpoint</td></tr>
       </tbody>
     </table>
     </div>
@@ -434,8 +473,8 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 
 <section id="mo-hinh" class="alt">
   <div class="wrap">
-    <h2>Mô hình AI đi kèm</h2>
-    <p class="sub">Huấn luyện trên bộ dữ liệu công khai Medical Segmentation Decathlon. Số liệu dưới đây lấy từ log huấn luyện, không phải đánh giá lâm sàng.</p>
+    <h2>Mô hình AI được hỗ trợ</h2>
+    <p class="sub">Hai bài toán dưới đây huấn luyện trên bộ dữ liệu công khai Medical Segmentation Decathlon. Checkpoint không nằm trong bản tải về; bạn nhập vào ứng dụng. Số liệu lấy từ log huấn luyện, không phải đánh giá lâm sàng.</p>
     <div class="tablewrap">
     <table>
       <thead><tr><th></th><th>U não (MRI)</th><th>U gan (CT)</th></tr></thead>
@@ -456,12 +495,12 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 <section id="tai-ve">
   <div class="wrap">
     <h2>Tải và dùng thử</h2>
-    <p class="sub">Bộ cài đã kèm sẵn PyTorch (CPU), nnU-Net và mô hình AI. Cài xong là chạy, không cần cấu hình thêm.</p>
+    <p class="sub">Bản tải về là bộ khung: đã gồm PyTorch (CPU) và nnU-Net nhưng <b>không kèm checkpoint</b>. Cài xong, bấm <b>Nhập mô hình</b> trên thanh công cụ và chọn file checkpoint <code>.pth</code> để mở khóa nút chạy phân đoạn. Checkpoint bán riêng từng mô hình, xem <a href="#bang-gia">bảng giá</a>.</p>
     <div class="dl">
       <div class="card main">
         <span class="tag">Khuyên dùng</span>
         <h3>Windows: bộ cài</h3>
-        <p>OmniSeg-Setup.exe, khoảng 800 MB. Cài như ứng dụng thông thường, có lối tắt trên Start Menu.</p>
+        <p>OmniSeg-Setup.exe. Cài như ứng dụng thông thường, có lối tắt trên Start Menu.</p>
         <a class="btn" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-Setup.exe" rel="noopener">Tải OmniSeg-Setup.exe</a>
       </div>
       <div class="card">
@@ -471,7 +510,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
       </div>
       <div class="card">
         <h3>Linux</h3>
-        <p>OmniSeg-linux.zip, đã kèm mô hình AI.</p>
+        <p>OmniSeg-linux.zip, không kèm checkpoint.</p>
         <a class="btn ghost" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-linux.zip" rel="noopener">Tải cho Linux</a>
       </div>
       <div class="card">
@@ -484,6 +523,61 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   </div>
 </section>
 
+<section id="bang-gia">
+  <div class="wrap">
+    <h2>Bảng giá checkpoint</h2>
+    <p class="sub">Phần mềm tải về miễn phí. Bạn trả tiền cho file checkpoint (.pth) của mô hình cần dùng, hoặc đặt nhóm huấn luyện một mô hình riêng cho dữ liệu của bạn. Giá tham khảo, tính bằng VND, mỗi mô hình một file.</p>
+    <div class="price-grid">
+      <div class="card price">
+        <span class="tag">Bộ khung</span>
+        <h3>Phần mềm OmniSeg</h3>
+        <div class="amount">Miễn phí</div>
+        <ul>
+          <li>Xem 4 khung nhìn và 3D, NIfTI và DICOM</li>
+          <li>Vẽ và sửa mask, đo đạc, Dice/IoU</li>
+          <li>Xuất mask, mesh, báo cáo CSV/JSON</li>
+          <li>Chưa kèm checkpoint nên chưa chạy được AI</li>
+        </ul>
+        <a class="btn ghost" href="#tai-ve">Tải về</a>
+      </div>
+      <div class="card price">
+        <span class="tag">U não hoặc u gan</span>
+        <h3>Checkpoint 1 mô hình</h3>
+        <div class="amount">1.000.000 ₫<small>/ mô hình</small></div>
+        <ul>
+          <li>Chọn u não (MRI 4 kênh) hoặc u gan (CT)</li>
+          <li>Một file .pth, nhập bằng nút “Nhập mô hình”</li>
+          <li>Chạy offline trên máy của bạn</li>
+        </ul>
+        <a class="btn ghost" href="mailto:phantrungkien112010@gmail.com?subject=Mua%20checkpoint%20OmniSeg">Liên hệ đặt mua</a>
+      </div>
+      <div class="card price main">
+        <span class="tag">Tiết kiệm 10%</span>
+        <h3>Cả hai mô hình</h3>
+        <div class="amount">1.800.000 ₫<small>thay vì 2.000.000 ₫</small></div>
+        <ul>
+          <li>Mua từ 2 mô hình trở lên được giảm 10% tổng giá</li>
+          <li>Gồm u não (MRI) và u gan (CT)</li>
+          <li>Mô hình mới thêm sau cũng tính 1.000.000 ₫ mỗi mô hình</li>
+        </ul>
+        <a class="btn" href="mailto:phantrungkien112010@gmail.com?subject=Mua%202%20checkpoint%20OmniSeg">Liên hệ đặt mua</a>
+      </div>
+      <div class="card price">
+        <span class="tag">Theo yêu cầu</span>
+        <h3>Mô hình riêng</h3>
+        <div class="amount">Liên hệ<small>báo giá theo từng dự án</small></div>
+        <ul>
+          <li>Huấn luyện nnU-Net trên dữ liệu và bài toán của bạn</li>
+          <li>Giao file checkpoint .pth, nhập thẳng vào OmniSeg</li>
+          <li>Giá phụ thuộc loại ảnh, số nhãn và khối lượng dữ liệu</li>
+        </ul>
+        <a class="btn ghost" href="mailto:phantrungkien112010@gmail.com?subject=Huan%20luyen%20mo%20hinh%20rieng%20OmniSeg">Gửi yêu cầu</a>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px">Checkpoint là sản phẩm thử nghiệm, chưa thẩm định lâm sàng (xem mục <a href="#mo-hinh">Mô hình AI</a> và phần lưu ý). Giá chưa gồm thuế nếu có. Gửi email cho nhóm để đặt mua và nhận file .pth.</p>
+  </div>
+</section>
+
 <section id="lo-trinh" class="alt">
   <div class="wrap">
     <h2>Lộ trình phát triển</h2>
@@ -493,11 +587,11 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
         <span class="tag">Đã có</span>
         <h3>Nền tảng sản phẩm</h3>
         <ul>
-          <li>Hai mô hình: u não (MRI), u gan (CT)</li>
+          <li>Hai bài toán: u não (MRI), u gan (CT)</li>
           <li>Xem 4 khung nhìn, 3D, DICOM/NIfTI</li>
           <li>Chỉnh sửa mask, đo đạc, Dice/IoU</li>
           <li>Xuất mask, mesh, báo cáo CSV/JSON</li>
-          <li>Bộ cài Windows, bản Linux, bản macOS</li>
+          <li>Bộ cài Windows, bản Linux, bản macOS (không kèm checkpoint)</li>
         </ul>
       </div>
       <div class="card">
@@ -541,7 +635,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
     </details>
     <details>
       <summary>Dữ liệu bệnh nhân có bị gửi lên mạng không?</summary>
-      <p>Không. Ứng dụng chạy hoàn toàn trên máy bạn; mô hình được đóng gói sẵn trong bộ cài nên không cần máy chủ bên ngoài.</p>
+      <p>Không. Ứng dụng chạy hoàn toàn trên máy bạn; phần mềm không cần máy chủ bên ngoài. Bản tải về không kèm checkpoint; bạn nhập mô hình ngay trong ứng dụng.</p>
     </details>
     <details>
       <summary>Độ chính xác là bao nhiêu?</summary>
@@ -550,6 +644,10 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
     <details>
       <summary>Hỗ trợ định dạng ảnh nào?</summary>
       <p>NIfTI (.nii, .nii.gz) và thư mục DICOM. Mô hình u não cần file 4D với bốn kênh đúng thứ tự FLAIR, T1w, T1gd, T2w; mô hình u gan cần khối CT 3D. nnU-Net tự lấy mẫu lại về spacing mục tiêu nhưng không tự đổi hướng hay đăng ký ảnh.</p>
+    </details>
+    <details>
+      <summary>Giá bao nhiêu?</summary>
+      <p>Phần mềm tải về miễn phí. Mỗi file checkpoint (một mô hình) giá 1.000.000 ₫; mua từ hai mô hình trở lên được giảm 10% (cả hai mô hình hiện có là 1.800.000 ₫). Huấn luyện mô hình riêng theo yêu cầu được báo giá theo từng dự án. Xem <a href="#bang-gia">bảng giá</a>.</p>
     </details>
     <details>
       <summary>Có cần GPU không?</summary>
@@ -604,6 +702,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
     <div>
       <b style="color:var(--text)">OmniSeg</b><br>
       Phần mềm phân đoạn ảnh y khoa bằng AI.<br>
+      <a href="#bang-gia">Bảng giá</a> · <a href="https://github.com/lethienphongthien-lang/ai-omniseg" rel="noopener">GitHub</a> · <a href="mailto:phantrungkien112010@gmail.com?subject=OmniSeg">Liên hệ</a><br>
       Sản phẩm thử nghiệm, không phải thiết bị y tế.
     </div>
     <div class="small" style="max-width:520px">

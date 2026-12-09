@@ -4,6 +4,7 @@ Kept separate from the Qt worker so the command-building logic (which task.json
 fields map to which nnU-Net CLI flags) can be tested without PySide6/VTK.
 """
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -65,3 +66,40 @@ def checkpoint_exists(task, root=REPO_ROOT):
 
 def channel_count(task):
     return len(task['channel_names'])
+
+
+def results_dir(root=REPO_ROOT):
+    return Path(os.environ.get('nnUNet_results') or nnunet_env(root)['nnUNet_results'])
+
+
+def import_model(task, checkpoint, root=REPO_ROOT):
+    """Installs a trained model for `task` from its nnU-Net checkpoint (.pth) file alone.
+
+    nnU-Net embeds the plans and dataset description in the checkpoint, so plans.json and
+    dataset.json are written next to it. Returns the installed checkpoint path.
+    """
+    import json
+
+    import torch
+    checkpoint = Path(checkpoint)
+    if checkpoint.suffix.lower() != '.pth' or not checkpoint.is_file():
+        raise ValueError('Hãy chọn một file checkpoint .pth.')
+    try:
+        data = torch.load(checkpoint, map_location='cpu', weights_only=False)
+        args = data['init_args']
+        plans, dataset_json, configuration = args['plans'], args['dataset_json'], args['configuration']
+        data['network_weights']
+    except Exception:
+        raise ValueError('File này không phải checkpoint nnU-Net (thiếu network_weights hoặc init_args).') from None
+    if configuration != task['nnunet_config']:
+        raise ValueError(f"Checkpoint cấu hình {configuration}, còn '{task.get('display_name', task['id'])}' cần {task['nnunet_config']}.")
+    channels = len(dataset_json.get('channel_names') or dataset_json.get('modality') or {})
+    if channels != channel_count(task) or len(dataset_json.get('labels', {})) != len(task['labels']):
+        raise ValueError(f"Checkpoint không khớp mô hình '{task.get('display_name', task['id'])}': cần {channel_count(task)} kênh ảnh "
+                         f"và {len(task['labels'])} nhãn.")
+    run = results_dir(root) / task['nnunet_dataset_name'] / f"{task['trainer']}__{task.get('plans', 'nnUNetPlans')}__{task['nnunet_config']}"
+    (run / f"fold_{task['fold']}").mkdir(parents=True, exist_ok=True)
+    (run / 'plans.json').write_text(json.dumps(plans, indent=2))
+    (run / 'dataset.json').write_text(json.dumps(dataset_json, indent=2))
+    shutil.copy2(checkpoint, checkpoint_path(task, root))
+    return checkpoint_path(task, root)

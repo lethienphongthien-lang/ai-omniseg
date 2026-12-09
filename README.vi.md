@@ -139,9 +139,8 @@ checkpoint của mô hình đang chọn tại
 checkpoint của riêng bạn, xem [docs/kaggle-training.md](docs/kaggle-training.md) và pipeline bên dưới. Chi tiết
 viewer: [docs/desktop.md](docs/desktop.md).
 
-Bản đóng gói desktop (đính kèm các release có gắn tag, khoảng 0,8 GB khi giải nén) chỉ là viewer: để chạy mô hình
-còn cần cài nnU-Net riêng (`nnUNetv2_predict` nằm trong `PATH`) và đặt biến môi trường `nnUNet_results` trỏ tới thư
-mục chứa checkpoint.
+Bản đóng gói desktop (đính kèm các release có gắn tag) gồm PyTorch (CPU) và nnU-Net nhưng không kèm checkpoint: bấm
+**Nhập mô hình** (chọn file checkpoint `.pth`) để cài vào `artifacts/nnUNet_results/` và mở khóa nút chạy. Bản macOS chỉ là viewer.
 
 ## Tự huấn luyện mô hình
 

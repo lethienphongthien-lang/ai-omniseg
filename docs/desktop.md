@@ -39,7 +39,7 @@ Geometry checks do not prove that a mask belongs to the same patient or that ana
 The selected MSD channel names apply only to that known four-channel order; generic NIfTI does not guarantee it.
 
 DICOM support and crosshair navigation are not implemented. Checkpoints are not distributed with the project:
-place them under `artifacts/nnUNet_results/` (see the README) before the segmentation button can run a model.
+import them with the **Nhập mô hình** button (pick the `checkpoint_final.pth` file; plans and dataset info are read from it) or place them under `artifacts/nnUNet_results/` before the segmentation button can run a model.
 
 The CPU-only CI tests cover volume processing without importing Qt. Desktop GUI smoke checks require PySide6;
 `QT_QPA_PLATFORM=offscreen` can be used on machines without a display.

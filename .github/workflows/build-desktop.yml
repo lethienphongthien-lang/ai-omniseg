@@ -29,26 +29,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxcb-cursor0
       - run: python -m pip install -r requirements-desktop.txt pyinstaller
-      - name: Install CPU PyTorch and nnU-Net (bundled so the app can run models)
+      - name: Install CPU PyTorch and nnU-Net (runtime only, no checkpoints are bundled)
         if: runner.os != 'macOS'
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install nnunetv2==2.8.1
       - run: python -m PyInstaller omniseg/omniseg.spec --distpath dist --workpath build --noconfirm
-      - name: Bundle checkpoints
-        if: runner.os != 'macOS'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir ckpt && gh release download v0.4.1 -R "$GITHUB_REPOSITORY" -p OmniSeg-checkpoints.zip -D ckpt
-          unzip -q ckpt/OmniSeg-checkpoints.zip -d ckpt
-          mkdir -p dist/OmniSeg/artifacts
-          for f in $(find ckpt/nnUNet_results -name checkpoint_final.pth); do
-            python scripts/strip_checkpoint.py "$f" "$f.lite" && mv "$f.lite" "$f"
-          done
-          cp -r ckpt/nnUNet_results dist/OmniSeg/artifacts/
-          du -sh dist/OmniSeg dist/OmniSeg/artifacts
       - name: Smoke test the packaged predictor
         if: runner.os != 'macOS'
         shell: bash

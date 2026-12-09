@@ -92,7 +92,7 @@ class Workspace(QMainWindow):
         super().__init__()
         self.volume = self.mask = self.reference = self.heat = None
         self.mask_path, self.mask_kind, self.mask_unsaved, self.edited = None, None, False, False
-        self.worker = self.inference_worker = self.analysis_worker = self.export_worker = None
+        self.worker = self.inference_worker = self.analysis_worker = self.export_worker = self.import_worker = None
         self.loading, self.analysis = False, None
         self._analysis_again, self._pending_heat, self._last_paint = False, None, None
         self.history = editing.MaskHistory()
@@ -203,7 +203,14 @@ class Workspace(QMainWindow):
         if not self.tasks:
             self.model_choice.addItem('Không có mô hình trong tasks/'); self.model_choice.setEnabled(False)
         self.model_choice.currentIndexChanged.connect(self.model_changed)
-        layout.addWidget(self.model_choice); layout.addSpacing(8)
+        layout.addWidget(self.model_choice)
+        self.import_button = QPushButton(' Nhập mô hình')
+        self.import_button.setIcon(QIcon(f'{ASSETS}/file_open.svg')); self.import_button.setIconSize(QSize(16, 16))
+        self.import_button.setToolTip('Nhập file checkpoint (.pth) đã huấn luyện cho mô hình đang chọn')
+        self.import_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.import_button.clicked.connect(self.import_model_file)
+        self.import_button.setEnabled(bool(self.tasks))
+        layout.addWidget(self.import_button); layout.addSpacing(8)
         self.infer = QPushButton(' Chạy AI'); self.infer.setObjectName('primary')
         self.infer.setIcon(QIcon(f'{ASSETS}/run.svg')); self.infer.setIconSize(QSize(16, 16)); self.infer.setEnabled(False)
         self.infer.clicked.connect(self.infer_clicked)
@@ -549,7 +556,7 @@ class Workspace(QMainWindow):
         if task is None:
             return 'Chưa có mô hình nào để chạy.'
         if not inference.checkpoint_exists(task):
-            return 'Chưa có checkpoint cho model này. Cần train xong và đặt checkpoint vào artifacts/nnUNet_results.'
+            return 'Chưa có checkpoint cho model này. Bấm “Nhập mô hình” và chọn file .pth của bạn.'
         if self.volume is not None and self.volume.data.shape[3] != inference.channel_count(task):
             return f'Cần đủ {inference.channel_count(task)} kênh ảnh đầu vào để chạy mô hình đang chọn.'
         return None
@@ -561,6 +568,31 @@ class Workspace(QMainWindow):
         self.infer_reason.setText(reason or ''); self.infer_reason.setVisible(bool(reason))
         self.infer.setToolTip('Bấm để huỷ' if running else reason or ('Chạy checkpoint đã train cho mô hình đang chọn trên ảnh đang mở.'
                                                                       if self.volume is not None else 'Mở ảnh để chạy mô hình.'))
+
+    def import_model_file(self):
+        path, _ = QFileDialog.getOpenFileName(self, 'Chọn file checkpoint (.pth)', '', 'Checkpoint nnU-Net (*.pth)')
+        if path:
+            self.import_model(path)
+
+    def import_model(self, source):
+        task = self.current_task
+        if task is None or self.import_worker is not None:
+            return
+        worker = FuncWorker(inference.import_model, task, source)
+        worker.result.connect(lambda path: self.statusBar().showMessage(f'Đã nhập mô hình vào {path}'))
+        worker.failed.connect(lambda message: QMessageBox.warning(self, 'Không nhập được mô hình', message))
+        worker.finished.connect(self.import_finished)
+        self.import_worker = worker
+        self.import_button.setEnabled(False)
+        self.setCursor(Qt.CursorShape.BusyCursor)
+        self.statusBar().showMessage('Đang nhập mô hình…')
+        worker.start()
+
+    def import_finished(self):
+        self.import_worker = None
+        self.import_button.setEnabled(True)
+        self.unsetCursor()
+        self.update_infer_state()
 
     def model_changed(self, index):
         task = self.model_choice.itemData(index)
