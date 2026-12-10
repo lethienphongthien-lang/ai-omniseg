@@ -45,11 +45,31 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
       "operatingSystem": "Windows, Linux, macOS",
       "inLanguage": "vi",
       "description": "Phần mềm phân đoạn u não (MRI) và u gan (CT) bằng nnU-Net, xem 3D, đo thể tích, xuất mask, mesh và báo cáo. Chạy offline trên máy tính cá nhân. Bản tải về không kèm checkpoint; người dùng nhập mô hình của mình. Sản phẩm thử nghiệm, không phải thiết bị y tế.",
-      "publisher": { "@id": "https://lethienphongthien-lang.github.io/ai-omniseg/#org" },
+      "publisher": {
+        "@id": "https://lethienphongthien-lang.github.io/ai-omniseg/#org"
+      },
       "offers": [
-        { "@type": "Offer", "name": "Phần mềm OmniSeg (bộ khung, không kèm checkpoint)", "price": "0", "priceCurrency": "VND", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Checkpoint mô hình (u não hoặc u gan), mỗi mô hình một file .pth", "price": "500000", "priceCurrency": "VND", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Gói hai mô hình, giảm 10%", "price": "900000", "priceCurrency": "VND", "availability": "https://schema.org/InStock" }
+        {
+          "@type": "Offer",
+          "name": "Phần mềm OmniSeg (bộ khung, không kèm checkpoint)",
+          "price": "0",
+          "priceCurrency": "VND",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Checkpoint mô hình (u não hoặc u gan), mỗi mô hình một file .pth",
+          "price": "500000",
+          "priceCurrency": "VND",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Gói hai mô hình, giảm 10%",
+          "price": "900000",
+          "priceCurrency": "VND",
+          "availability": "https://schema.org/InStock"
+        }
       ],
       "softwareRequirements": "Windows, Linux (đã gồm PyTorch CPU và nnU-Net); macOS chỉ xem ảnh và mask",
       "featureList": [
@@ -63,9 +83,18 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
       "downloadUrl": "https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest",
       "screenshot": "https://lethienphongthien-lang.github.io/ai-omniseg/img/omniseg-brain-segmentation.webp",
       "audience": [
-        { "@type": "Audience", "audienceType": "Bác sĩ chẩn đoán hình ảnh, ung bướu, phẫu thuật" },
-        { "@type": "Audience", "audienceType": "Sinh viên và giảng viên y khoa" },
-        { "@type": "Audience", "audienceType": "Nhà nghiên cứu ảnh y khoa" }
+        {
+          "@type": "Audience",
+          "audienceType": "Bác sĩ chẩn đoán hình ảnh, ung bướu, phẫu thuật"
+        },
+        {
+          "@type": "Audience",
+          "audienceType": "Sinh viên và giảng viên y khoa"
+        },
+        {
+          "@type": "Audience",
+          "audienceType": "Nhà nghiên cứu ảnh y khoa"
+        }
       ]
     },
     {
@@ -73,27 +102,6 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
       "@id": "https://lethienphongthien-lang.github.io/ai-omniseg/#org",
       "name": "Nhóm OmniSeg",
       "url": "https://lethienphongthien-lang.github.io/ai-omniseg/"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "OmniSeg có dùng để chẩn đoán được không?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Không. OmniSeg là sản phẩm thử nghiệm, chưa được thẩm định lâm sàng và không phải thiết bị y tế. Không dùng kết quả để chẩn đoán hay quyết định điều trị." } },
-        { "@type": "Question", "name": "Dữ liệu bệnh nhân có bị gửi lên mạng không?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Không. OmniSeg chạy hoàn toàn trên máy của bạn, phần mềm không gửi ảnh lên máy chủ nào. Bản tải về không kèm checkpoint; bạn nhập mô hình ngay trong ứng dụng." } },
-        { "@type": "Question", "name": "OmniSeg phân đoạn được những loại ảnh nào?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Phần mềm hỗ trợ hai bài toán: u não trên MRI 4 kênh (FLAIR, T1w, T1gd, T2w) và u gan trên CT. Cần nhập checkpoint tương ứng để chạy phân đoạn. Định dạng đầu vào là NIfTI hoặc thư mục DICOM." } },
-        { "@type": "Question", "name": "Tải về đã có sẵn mô hình AI chưa?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Chưa. Bản tải về chỉ gồm phần mềm và môi trường chạy (PyTorch CPU, nnU-Net), không kèm checkpoint. Bạn bấm nút “Nhập mô hình” trong ứng dụng và chọn file checkpoint .pth. Phần mềm tự kiểm tra file có khớp mô hình đang chọn không. Chưa có checkpoint vẫn mở được ảnh và nạp mask." } },
-        { "@type": "Question", "name": "Giá bao nhiêu?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Phần mềm tải về miễn phí. Mỗi file checkpoint (một mô hình) giá 500.000 VND; mua từ hai mô hình trở lên được giảm 10%, tức cả hai mô hình hiện có là 900.000 VND. Huấn luyện mô hình riêng theo yêu cầu được báo giá theo từng dự án." } },
-        { "@type": "Question", "name": "Cần GPU không?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Không bắt buộc. Phần mềm chạy trên CPU nhưng chậm hơn. Với GPU NVIDIA, một ca u não mất khoảng 20 giây trên laptop RTX 3050 4 GB." } },
-        { "@type": "Question", "name": "Độ chính xác của OmniSeg là bao nhiêu?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Chưa có đánh giá toàn khối hay trên dữ liệu ngoài. Chỉ có pseudo-Dice trong lúc huấn luyện (u não 0,73 đến 0,87; gan 0,96; ung thư gan 0,77). Vì vậy kết quả AI luôn cần người có chuyên môn kiểm tra." } },
-        { "@type": "Question", "name": "OmniSeg khác gì dịch vụ AI trên đám mây?",
-          "acceptedAnswer": { "@type": "Answer", "text": "OmniSeg chạy offline trên máy của bạn, nên ảnh bệnh nhân không phải tải lên máy chủ của bên thứ ba, không phụ thuộc đường truyền, và bạn có thể chỉnh sửa mask ngay sau khi AI chạy." } }
-      ]
     }
   ]
 }
@@ -102,7 +110,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-site-home>
 <svg class="svg-definitions" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
   <symbol id="glyph-brand" viewBox="0 0 64 64">
     <path fill="currentColor" fill-rule="evenodd" d="M32 6a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm0 10a16 16 0 1 1 0 32 16 16 0 0 1 0-32z"/>
@@ -147,12 +155,6 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
     <path fill="currentColor" d="M2 8 12 2.4 22 8l-10 5.6Z"/>
     <path fill="var(--tile-bg, #fff)" d="m5.8 8 6.2-3.5 6.2 3.5-6.2 3.5Z"/>
   </symbol>
-  <symbol id="glyph-people" viewBox="0 0 24 24">
-    <circle fill="currentColor" cx="9" cy="7" r="4"/>
-    <circle fill="currentColor" opacity=".55" cx="17" cy="8" r="3.4"/>
-    <path fill="currentColor" opacity=".55" d="M14 14a5.7 5.7 0 0 1 9 4.6V21h-6v-3a5.5 5.5 0 0 0-3-4Z"/>
-    <path fill="currentColor" d="M1 21v-3a8 5.5 0 0 1 16 0v3Z"/>
-  </symbol>
   <symbol id="glyph-check" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" fill="currentColor"/>
     <path d="m7.8 12.2 2.7 2.7 5.5-5.6" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -170,22 +172,19 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
   <symbol id="glyph-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 12h15m-6-6 6 6-6 6"/>
   </symbol>
-  <symbol id="glyph-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>
-  </symbol>
 </svg>
 <a class="skip" href="#noi-dung">Bỏ qua điều hướng</a>
 <header class="nav">
   <div class="wrap nav-top">
-    <a class="brand" href="#top" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+    <a class="brand" href="index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
       <span><strong>OmniSeg</strong><small>Phân đoạn ảnh y khoa</small></span>
     </a>
-    <nav class="main" aria-label="Điều hướng chính"><a href="#top" aria-current="location">Trang chủ</a><a href="#van-de">Giới thiệu</a><a href="#tinh-nang">Tính năng</a><a href="#mo-hinh">Mô hình AI</a><a href="#bang-gia">Bảng giá</a><a href="#lien-he">Liên hệ</a></nav>
+    <nav class="main" aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Trang chủ</a><a href="gioi-thieu/index.html">Giới thiệu</a><a href="tinh-nang/index.html">Tính năng</a><a href="mo-hinh/index.html">Mô hình AI</a><a href="du-lieu/index.html">Dữ liệu</a><a href="bang-gia/index.html">Bảng giá</a><a href="lien-he/index.html">Liên hệ</a></nav>
     <button class="nav-search" type="button" aria-label="Tìm trên OmniSeg" aria-haspopup="dialog" aria-controls="site-search" hidden><svg aria-hidden="true" width="24" height="24"><use href="#glyph-search"></use></svg></button>
-    <a class="btn sm nav-cta" href="#tai-ve" aria-label="Tải OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg><span>Tải về</span></a>
+    <a class="btn sm nav-cta" href="tai-ve/index.html" aria-label="Tải OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg><span>Tải về</span></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển chế độ sáng/tối"><span class="sun">☀</span><span class="moon">☾</span></button>
   </div>
-  <nav class="navbar-mobile" aria-label="Điều hướng chính"><div class="wrap"><a href="#top" aria-current="location">Trang chủ</a><a href="#van-de">Giới thiệu</a><a href="#tinh-nang">Tính năng</a><a href="#mo-hinh">Mô hình AI</a><a href="#bang-gia">Bảng giá</a><a href="#lien-he">Liên hệ</a></div></nav>
+  <nav class="navbar-mobile" aria-label="Điều hướng chính"><div class="wrap"><a href="index.html" aria-current="page">Trang chủ</a><a href="gioi-thieu/index.html">Giới thiệu</a><a href="tinh-nang/index.html">Tính năng</a><a href="mo-hinh/index.html">Mô hình AI</a><a href="du-lieu/index.html">Dữ liệu</a><a href="bang-gia/index.html">Bảng giá</a><a href="lien-he/index.html">Liên hệ</a></div></nav>
 </header>
 <main id="noi-dung" tabindex="-1">
 <section class="hero landing-hero" aria-labelledby="landing-title">
@@ -196,13 +195,13 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
       <h1 id="landing-title">Phân đoạn u não MRI và u gan CT</h1>
       <p class="lead">Chạy trên máy tính cá nhân. Xem 3D, sửa mask, đo thể tích và xuất báo cáo ngay trong OmniSeg. Tải bộ khung miễn phí và nhập checkpoint của mô hình bạn cần.</p>
       <div class="cta landing-cta">
-        <a class="btn" href="#tai-ve"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg> Tải bộ khung</a>
-        <a class="btn ghost" href="#tinh-nang"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-play"></use></svg> Xem giao diện</a>
+        <a class="btn" href="tai-ve/index.html"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg> Tải bộ khung</a>
+        <a class="btn ghost" href="tinh-nang/index.html"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-play"></use></svg> Xem giao diện</a>
       </div>
       <ul class="hero-checks">
         <li><svg aria-hidden="true" width="24" height="24"><use href="#glyph-check"></use></svg> Chạy offline</li><li><svg aria-hidden="true" width="24" height="24"><use href="#glyph-check"></use></svg> Mở NIfTI và DICOM</li><li><svg aria-hidden="true" width="24" height="24"><use href="#glyph-check"></use></svg> Chỉnh sửa trực tiếp</li>
       </ul>
-      <p class="small">Sản phẩm thử nghiệm. <a href="#gioi-han">Giới hạn sử dụng</a>.</p>
+      <p class="small">Sản phẩm thử nghiệm. <a href="lien-he/index.html#gioi-han">Giới hạn sử dụng</a>.</p>
     </div>
     <div class="device-scene" aria-hidden="true">
       <div class="laptop"><div class="device-screen"><img src="img/omniseg-brain-segmentation.webp" width="1400" height="844" alt="" decoding="async"></div></div>
@@ -217,551 +216,126 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dat
   <div class="wrap landing-stats"><ul class="stat-row"><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-shield"></use></svg></span><div><b>Offline</b><span>Dữ liệu ở lại trên máy</span></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><div><b>nnU-Net</b><span>Hai mô hình phân đoạn</span></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span><div><b>.pth</b><span>Nhập checkpoint trong ứng dụng</span></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span><div><b>NIfTI + DICOM</b><span>Định dạng ảnh được hỗ trợ</span></div></li></ul></div>
 </section>
 
-<section class="home-ecosystem" aria-labelledby="shortcuts-title">
-  <div class="wrap section-layout">
-    <div class="detail-heading">
-      <h2 id="shortcuts-title">Khám phá OmniSeg</h2>
-      <p class="sub">Từ mở ảnh và khoanh vùng đến kiểm tra, đo đạc và xuất kết quả.</p>
+<section class="detail-band home-showcase" aria-labelledby="showcase-title">
+  <div class="wrap feature-row feature-reverse">
+    <div class="feature-copy">
+      <div class="detail-heading"><h2 id="showcase-title">Kiểm tra kết quả sau phân đoạn</h2></div>
+      <p>Xem mask chồng lên ảnh gốc ở ba mặt cắt và 3D. Sau khi rà soát từng vùng, bạn có thể chỉnh mask và lấy số liệu ngay trong OmniSeg.</p>
+      <ul class="ticks">
+        <li>Sửa vùng khoanh bằng cọ vẽ, tẩy và hoàn tác</li>
+        <li>Xem thể tích, đường kính và so sánh với mask tham chiếu</li>
+        <li>Xuất mask, bề mặt 3D hoặc báo cáo CSV/JSON</li>
+      </ul>
+      <a class="text-link" href="tinh-nang/index.html">Xem tất cả tính năng <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
     </div>
-    <nav class="shortcut-list" aria-labelledby="shortcuts-title">
-      <a class="shortcut-link tone-blue" href="#mo-hinh-nao">
+    <figure>
+      <a href="img/omniseg-analysis.webp" class="zoom" data-zoom data-image-title="bảng phân tích" aria-label="Phóng to ảnh bảng phân tích">
+        <img src="img/omniseg-analysis.webp" width="1400" height="844" alt="Giao diện OmniSeg hiển thị kết quả phân đoạn và số đo theo từng vùng u não" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Giao diện phân tích của OmniSeg với một ca u não trên MRI.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="detail-band alt home-models" aria-labelledby="shortcuts-title">
+  <div class="wrap">
+    <div class="detail-heading">
+      <h2 id="shortcuts-title">Hai mô hình phân đoạn</h2>
+      <p class="sub">Chọn checkpoint phù hợp với loại ảnh. Thông số và yêu cầu đầu vào được trình bày riêng cho từng mô hình.</p>
+    </div>
+    <div class="dataset-panels">
+      <article class="dataset-panel tone-blue">
         <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brain"></use></svg></span>
-        <span><strong>Phân đoạn u não</strong><small>MRI 4 kênh</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-      <a class="shortcut-link tone-rose" href="#mo-hinh-gan">
+        <h3>U não trên MRI</h3>
+        <p>Dùng bốn chuỗi FLAIR, T1w, T1gd và T2w để khoanh vùng phù nề, u ngấm thuốc và u không ngấm thuốc.</p>
+        <a class="text-link" href="mo-hinh/index.html#mo-hinh-nao">Xem mô hình u não <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+      </article>
+      <article class="dataset-panel tone-rose">
         <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-liver"></use></svg></span>
-        <span><strong>Phân đoạn u gan</strong><small>Ảnh CT</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-      <a class="shortcut-link tone-purple" href="#xem-3d">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span>
-        <span><strong>Xem 3D</strong><small>Đa mặt cắt đồng bộ</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-      <a class="shortcut-link tone-green" href="#dinh-luong">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span>
-        <span><strong>Chỉnh sửa mask</strong><small>Cọ vẽ, tẩy, hoàn tác</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-      <a class="shortcut-link tone-cyan" href="#dinh-luong">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span>
-        <span><strong>Đo và phân tích</strong><small>Thể tích, đường kính, Dice/IoU</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-      <a class="shortcut-link tone-amber" href="#xuat-du-lieu">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span>
-        <span><strong>Xuất kết quả</strong><small>Mask, mesh và báo cáo</small></span>
-        <svg class="shortcut-arrow" aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg>
-      </a>
-    </nav>
-  </div>
-</section>
-
-<section id="van-de" class="home-benefits">
-  <div class="wrap benefits-grid">
-    <div class="demo-preview">
-      <img src="img/omniseg-brain-segmentation.webp" width="1400" height="844" alt="Giao diện OmniSeg hiển thị kết quả phân đoạn u não trên MRI" loading="lazy" decoding="async">
-      <a class="preview-link" href="#tinh-nang">Xem giao diện OmniSeg <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
-    </div>
-    <div>
-      <h2>Vì sao cần OmniSeg?</h2>
-      <p class="sub">Những vướng mắc khi khoanh vùng ảnh MRI và CT.</p>
-      <ul class="benefit-list"><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span><div><h3>Vẽ tay từng lát cắt</h3><p>Một ca MRI hay CT có hàng chục đến hàng trăm lát cắt. Khoanh vùng thủ công tốn thời gian của người có chuyên môn.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-shield"></use></svg></span><div><h3>Dữ liệu nhạy cảm</h3><p>Ảnh bệnh nhân thường không được phép tải lên dịch vụ đám mây của bên thứ ba, nên nhiều công cụ AI trực tuyến không dùng được.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><div><h3>Công cụ AI khó cài</h3><p>Các phương pháp tiên tiến như nnU-Net cần cài Python, PyTorch và viết dòng lệnh, vượt tầm nhiều bác sĩ và sinh viên.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span><div><h3>AI chạy xong là hết</h3><p>Nhiều công cụ chỉ cho ra một file kết quả. Người dùng vẫn cần chỗ để xem, sửa và đo trước khi dùng được.</p></div></li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="home-packages">
-  <div class="wrap">
-    <div class="package-strip">
-      <div class="package-intro">
-        <div class="package-heading"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg><div><h2>Phần mềm và mô hình</h2><p>Chọn bộ khung hoặc checkpoint theo nhu cầu.</p></div></div>
-        <a class="btn sm" href="#bang-gia">Xem bảng giá <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
-      </div>
-      <a class="package-option" href="#tai-ve">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg></span>
-        <div><h3>Bộ khung miễn phí</h3><p>Xem ảnh, sửa mask và xuất dữ liệu.</p></div>
-      </a>
-      <a class="package-option" href="#bang-gia">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span>
-        <div><h3>Checkpoint phân đoạn</h3><p>Chọn mô hình u não MRI, u gan CT hoặc cả hai.</p></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="home-rollout" id="giai-phap"><div class="wrap">
-  <div class="detail-heading ruled-heading"><h2>Quy trình làm việc</h2></div>
-  <ol class="rollout-list"><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span><div><h3>Mở ảnh</h3><p>NIfTI hoặc thư mục DICOM bằng nút Mở hoặc kéo thả vào cửa sổ.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><div><h3>Chạy AI</h3><p>Bằng một nút. Phần mềm tự chọn mô hình phù hợp với ảnh.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span><div><h3>Kiểm tra và sửa</h3><p>Bằng cọ vẽ, tẩy, thước đo; xem cả ba mặt cắt và 3D.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span><div><h3>Đo và xuất</h3><p>Thể tích, đường kính, mask, mesh 3D hoặc báo cáo CSV/JSON.</p></div></li></ol>
-</div></section>
-
-<section class="detail-band alt" id="tinh-nang"><div class="wrap">
-  <div class="detail-heading ruled-heading"><h2>Tính năng chính</h2></div>
-
-  <div class="feature-list">
-    <article class="feature-row feature-lead" id="phan-doan">
-      <div class="feature-copy">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span>
-        <h3>Phân đoạn tự động bằng nnU-Net</h3>
-        <p>Chọn mô hình, bấm một nút. Ứng dụng tự chọn mô hình khớp với số kênh của ảnh và hiển thị mask chồng lên ảnh gốc.</p>
-        <ul class="ticks">
-          <li>U não trên MRI: phù nề, u không ngấm thuốc, u ngấm thuốc</li>
-          <li>U gan trên CT: gan và tổn thương</li>
-          <li>Bản đồ không chắc chắn (entropy) để biết chỗ nào mô hình thiếu tin cậy</li>
-        </ul>
-      </div>
-      <figure>
-        <a href="img/omniseg-liver-segmentation.webp" class="zoom" data-zoom data-image-title="phân đoạn gan trên CT" aria-label="Phóng to ảnh phân đoạn gan trên CT"><img src="img/omniseg-liver-segmentation.webp" width="1400" height="844" alt="OmniSeg phân đoạn gan và tổn thương trên ảnh CT" loading="lazy" decoding="async"></a>
-        <figcaption>Gan và tổn thương trên CT (ca ircadb_01, 3D-IRCADb-01). Ảnh minh họa giao diện, không phải bằng chứng về độ chính xác.</figcaption>
-      </figure>
-    </article>
-
-    <article class="feature-row feature-reverse" id="xem-3d">
-      <div class="feature-copy">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span>
-        <h3>Xem 3D và đa mặt cắt</h3>
-        <p>Bốn khung nhìn (Axial, Coronal, Sagittal, 3D) với con trỏ đồng bộ, các bố cục 2×2, 1+3, 1×1 và thao tác chuột quen thuộc.</p>
-        <ul class="ticks">
-          <li>Chỉnh cửa sổ/mức xám, kéo, phóng to, thước đo</li>
-          <li>Bề mặt 3D của mask phủ lên ảnh gốc trong suốt</li>
-          <li>Mở file NIfTI (.nii, .nii.gz) hoặc thư mục DICOM, kéo thả vào cửa sổ</li>
-        </ul>
-      </div>
-      <figure>
-        <a href="img/omniseg-3d-brain.webp" class="zoom" data-zoom data-image-title="bề mặt u não 3D" aria-label="Phóng to ảnh bề mặt u não 3D"><img src="img/omniseg-3d-brain.webp" width="1400" height="844" alt="Hiển thị 3D các vùng u não trên khối ảnh MRI" loading="lazy" decoding="async"></a>
-        <figcaption>Ba vùng u não ở dạng bề mặt 3D (MSD BRATS_010).</figcaption>
-      </figure>
-    </article>
-
-    <article class="feature-row feature-accent" id="dinh-luong">
-      <div class="feature-copy">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span>
-        <h3>Chỉnh sửa và định lượng</h3>
-        <p>AI chỉ là bản nháp. Dùng cọ và tẩy (có hoàn tác) để sửa, rồi để phần mềm tính số liệu.</p>
-        <ul class="ticks">
-          <li>Thể tích, số thành phần rời, đường kính lớn nhất, cường độ trung bình theo từng vùng</li>
-          <li>Dice và IoU so với mask tham chiếu</li>
-          <li id="xuat-du-lieu">Xuất mask giữ nguyên hướng và affine, mesh STL/PLY/OBJ, báo cáo CSV/JSON</li>
-        </ul>
-      </div>
-      <figure>
-        <a href="img/omniseg-analysis.webp" class="zoom" data-zoom data-image-title="bảng phân tích" aria-label="Phóng to ảnh bảng phân tích"><img src="img/omniseg-analysis.webp" width="1400" height="844" alt="Tab Phân tích của OmniSeg hiển thị thể tích, đường kính và Dice so với mask tham chiếu" loading="lazy" decoding="async"></a>
-        <figcaption>Tab Phân tích: số liệu từng vùng và Dice/IoU. Dice của một ca không phản ánh độ chính xác của mô hình.</figcaption>
-      </figure>
-    </article>
-  </div>
-</div></section>
-
-<section class="detail-band" id="mo-hinh"><div class="wrap">
-    <div class="detail-heading">
-      <h2>Mô hình AI được hỗ trợ</h2>
-      <p class="sub">Hai bài toán dưới đây huấn luyện trên bộ dữ liệu công khai Medical Segmentation Decathlon. Checkpoint không nằm trong bản tải về; bạn nhập vào ứng dụng. Số liệu lấy từ log huấn luyện, không phải đánh giá lâm sàng.</p>
-    </div>
-    <div class="model-cards">
-      <article class="model-card tone-blue" id="mo-hinh-nao">
-        <div class="model-copy">
-          <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brain"></use></svg></span>
-          <h3>U não trên MRI</h3><p>FLAIR, T1w, T1gd và T2w.</p>
-        </div>
-        <img src="img/omniseg-brain-segmentation.webp" width="1400" height="844" alt="Các mặt cắt MRI và vùng u não được phân đoạn trong OmniSeg" loading="lazy" decoding="async">
-      </article>
-      <article class="model-card tone-rose" id="mo-hinh-gan">
-        <div class="model-copy">
-          <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-liver"></use></svg></span>
-          <h3>U gan trên CT</h3><p>CT một kênh, phân đoạn gan và tổn thương.</p>
-        </div>
-        <img src="img/omniseg-3d-liver.webp" width="1400" height="844" alt="Mô hình bề mặt 3D của gan và tổn thương trên ảnh CT" loading="lazy" decoding="async">
+        <h3>U gan trên CT</h3>
+        <p>Nhận khối CT một kênh để tách vùng gan và tổn thương, sau đó xem và đo từng vùng trong ứng dụng.</p>
+        <a class="text-link" href="mo-hinh/index.html#mo-hinh-gan">Xem mô hình u gan <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
       </article>
     </div>
-    <p class="small table-hint" id="model-table-hint">Cuộn ngang để xem đủ các cột.</p>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Thông số các mô hình AI" aria-describedby="model-table-hint">
-    <table>
-      <thead><tr><th scope="col">Thông số</th><th scope="col">U não (MRI)</th><th scope="col">U gan (CT)</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Dữ liệu huấn luyện</th><td>MSD Task01_BrainTumour, 484 ca</td><td>MSD Task03_Liver, 131 ca</td></tr>
-        <tr><th scope="row">Đầu vào</th><td>MRI 4 kênh: FLAIR, T1w, T1gd, T2w</td><td>CT 1 kênh</td></tr>
-        <tr><th scope="row">Nhãn đầu ra</th><td>Phù nề, u không ngấm thuốc, u ngấm thuốc</td><td>Gan, ung thư</td></tr>
-        <tr><th scope="row">Mạng</th><td>nnU-Net v2, 2D, PlainConvUNet</td><td>nnU-Net v2, 3d_lowres, PlainConvUNet</td></tr>
-        <tr><th scope="row">Pseudo-Dice cuối quá trình huấn luyện (fold 0)</th><td>0,83 / 0,73 / 0,87</td><td>Gan 0,96 · ung thư 0,77</td></tr>
-        <tr><th scope="row">Thời gian huấn luyện</th><td>12 giờ</td><td>14 giờ</td></tr>
-        <tr><th scope="row">Thời gian chạy một ca</th><td>≈ 20 giây (RTX 3050 4 GB)</td><td>47–80 giây (cùng máy)</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="small section-note">Pseudo-Dice là Dice nnU-Net ghi trên các patch kiểm định trong lúc huấn luyện, không phải Dice trên toàn khối. Chưa có đánh giá toàn khối hay trên dữ liệu ngoài; mỗi mô hình mới chỉ huấn luyện 1 fold, 100 epoch. Thời gian là số đo đơn lẻ, không phải benchmark.</p>
-  </div>
-</section>
-
-<section class="detail-band alt" id="tai-ve"><div class="wrap">
-    <div class="detail-heading">
-      <h2>Tải và dùng thử</h2>
-      <p class="sub">Bản tải về là bộ khung: đã gồm PyTorch (CPU) và nnU-Net nhưng <b>không kèm checkpoint</b>. Cài xong, bấm <b>Nhập mô hình</b> trên thanh công cụ và chọn file checkpoint <code>.pth</code> để mở khóa nút chạy phân đoạn. Checkpoint bán riêng từng mô hình, xem <a href="#bang-gia">bảng giá</a>.</p>
-    </div>
-    <ul class="download-list">
-      <li>
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg></span>
-        <div><h3>Windows: bộ cài</h3><p>OmniSeg-Setup.exe. Cài như ứng dụng thông thường, có lối tắt trên Start Menu.</p></div>
-        <a class="btn" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-Setup.exe" rel="noopener">Tải OmniSeg-Setup.exe</a>
-      </li>
-      <li>
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg></span>
-        <div><h3>Windows: bản giải nén</h3><p>OmniSeg-windows.zip, giải nén là chạy, không cần cài đặt.</p></div>
-        <a class="btn ghost" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-windows.zip" rel="noopener">Tải bản .zip</a>
-      </li>
-      <li>
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg></span>
-        <div><h3>Linux</h3><p>OmniSeg-linux.zip, không kèm checkpoint.</p></div>
-        <a class="btn ghost" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-linux.zip" rel="noopener">Tải cho Linux</a>
-      </li>
-      <li>
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg></span>
-        <div><h3>macOS (chỉ trình xem)</h3><p>Bản macOS chỉ xem ảnh và mask; muốn chạy mô hình cần cài nnU-Net riêng.</p></div>
-        <a class="btn ghost" href="https://github.com/lethienphongthien-lang/ai-omniseg/releases/latest/download/OmniSeg-macos.zip" rel="noopener">Tải cho macOS</a>
-      </li>
-    </ul>
-    <p class="small section-note">Mọi phiên bản: <a href="https://github.com/lethienphongthien-lang/ai-omniseg/releases" rel="noopener">trang Releases</a>. Bộ cài chưa có chữ ký số nên Windows SmartScreen có thể hiện cảnh báo; chọn “More info” rồi “Run anyway” nếu bạn tin nguồn tải. Bản đóng gói chạy bằng CPU nên phân đoạn chậm hơn dùng GPU; không cần card đồ họa riêng.</p>
-  </div>
-</section>
-
-<section class="detail-band pricing-section" id="bang-gia"><div class="wrap">
-    <div class="detail-heading">
-      <h2>Bảng giá checkpoint</h2>
-      <p class="sub">Phần mềm tải về miễn phí. Bạn trả tiền cho file checkpoint (.pth) của mô hình cần dùng, hoặc đặt nhóm huấn luyện một mô hình riêng cho dữ liệu của bạn. Giá tham khảo, tính bằng VND, mỗi mô hình một file.</p>
-    </div>
-    <div class="pricing-grid">
-      <article class="pricing-card tone-green">
-        <div class="pricing-card-head"><span class="tag">Bộ khung</span>
-          <h3>Phần mềm OmniSeg</h3><div class="plan-price">Miễn phí</div>
-        </div>
-        <ul class="ticks"><li>Xem 4 khung nhìn và 3D, NIfTI và DICOM</li>
-          <li>Vẽ và sửa mask, đo đạc, Dice/IoU</li>
-          <li>Xuất mask, mesh, báo cáo CSV/JSON</li>
-          <li>Chưa kèm checkpoint nên chưa chạy được AI</li></ul>
-        <a class="btn ghost" href="#tai-ve">Tải về</a>
-      </article>
-      <article class="pricing-card tone-blue">
-        <div class="pricing-card-head"><span class="tag">U não hoặc u gan</span>
-          <h3>Checkpoint 1 mô hình</h3><div class="plan-price">500.000 ₫<small>/ mô hình</small></div>
-        </div>
-        <ul class="ticks"><li>Chọn u não (MRI 4 kênh) hoặc u gan (CT)</li>
-          <li>Một file .pth, nhập bằng nút “Nhập mô hình”</li>
-          <li>Chạy offline trên máy của bạn</li></ul>
-        <a class="btn ghost" href="mailto:phantrungkien112010@gmail.com?subject=Mua%20checkpoint%20OmniSeg">Liên hệ đặt mua</a>
-      </article>
-      <article class="pricing-card featured-plan">
-        <div class="pricing-card-head"><span class="tag">Tiết kiệm 10%</span>
-          <h3>Cả hai mô hình</h3><div class="plan-price">900.000 ₫<small>thay vì <s>1.000.000 ₫</s></small></div>
-        </div>
-        <ul class="ticks"><li>Mua từ 2 mô hình trở lên được giảm 10% tổng giá</li>
-          <li>Gồm u não (MRI) và u gan (CT)</li>
-          <li>Mô hình mới thêm sau cũng tính 500.000 ₫ mỗi mô hình</li></ul>
-        <a class="btn" href="mailto:phantrungkien112010@gmail.com?subject=Mua%202%20checkpoint%20OmniSeg">Liên hệ đặt mua</a>
-      </article>
-      <article class="pricing-card custom-plan tone-cyan">
-        <div class="pricing-card-head"><span class="tag">Theo yêu cầu</span>
-          <h3>Mô hình riêng</h3>
-        </div>
-        <ul class="ticks"><li>Huấn luyện nnU-Net trên dữ liệu và bài toán của bạn</li>
-          <li>Giao file checkpoint .pth, nhập thẳng vào OmniSeg</li>
-          <li>Giá phụ thuộc loại ảnh, số nhãn và khối lượng dữ liệu</li></ul>
-        <a class="btn ghost" href="mailto:phantrungkien112010@gmail.com?subject=Huan%20luyen%20mo%20hinh%20rieng%20OmniSeg">Yêu cầu báo giá</a>
-      </article>
-    </div>
-    <p class="small section-note">Checkpoint là sản phẩm thử nghiệm, chưa thẩm định lâm sàng (xem mục <a href="#mo-hinh">Mô hình AI</a> và phần lưu ý). Giá chưa gồm thuế nếu có. Gửi email cho nhóm để đặt mua và nhận file .pth.</p>
-  </div>
-</section>
-
-<section class="detail-band alt" id="so-sanh"><div class="wrap">
-    <div class="detail-heading">
-      <h2>So sánh các cách phân đoạn</h2>
-      <p class="sub">So sánh theo các tiêu chí người dùng y tế quan tâm nhất, với ba cách làm phổ biến hiện nay.</p>
-    </div>
-    <p class="small table-hint" id="comparison-table-hint">Cuộn ngang để xem đủ các cột.</p>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Bảng so sánh các cách phân đoạn" aria-describedby="comparison-table-hint">
-    <table>
-      <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Vẽ tay hoàn toàn</th><th scope="col">AI trên đám mây</th><th scope="col">Tự dựng nnU-Net</th><th scope="col" class="us">OmniSeg</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Ảnh có rời khỏi máy?</th><td>Không</td><td>Có, phải tải lên</td><td>Không</td><td class="us">Không</td></tr>
-        <tr><th scope="row">Cần internet?</th><td>Không</td><td>Có</td><td>Chỉ lúc cài</td><td class="us">Không</td></tr>
-        <tr><th scope="row">Tự động khoanh vùng</th><td>Không, vẽ từng lát</td><td>Có</td><td>Có</td><td class="us">Có</td></tr>
-        <tr><th scope="row">Sửa kết quả ngay trên giao diện</th><td>Có</td><td>Tùy dịch vụ</td><td>Cần phần mềm khác</td><td class="us">Có, tích hợp sẵn</td></tr>
-        <tr><th scope="row">Cần biết lập trình / dòng lệnh</th><td>Không</td><td>Không</td><td>Có</td><td class="us">Không</td></tr>
-        <tr><th scope="row">Có sẵn mô hình, cài là chạy</th><td>Không áp dụng</td><td>Có</td><td>Không, tự huấn luyện</td><td class="us">Không, tự nhập checkpoint</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="small section-note">Bảng mô tả đặc điểm chung của từng cách làm, không so sánh với một sản phẩm cụ thể nào. Điểm yếu hiện tại của OmniSeg: chỉ có hai mô hình, chưa có đánh giá lâm sàng.</p>
-  </div>
-</section>
-
-<section class="detail-band" id="khach-hang">
-  <div class="wrap">
-    <div class="detail-heading"><h2 id="audience-title">Đối tượng sử dụng</h2></div>
-    <nav class="audience-tabs" aria-labelledby="audience-title">
-      <a class="audience-tab tone-blue" id="tab-bac-si" href="#bac-si"><span class="audience-tab-icon"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-people"></use></svg></span><span>Bác sĩ</span></a>
-      <a class="audience-tab tone-green" id="tab-co-so-y-te" href="#co-so-y-te"><span class="audience-tab-icon"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-shield"></use></svg></span><span>Cơ sở y tế</span></a>
-      <a class="audience-tab tone-purple" id="tab-sinh-vien" href="#sinh-vien"><span class="audience-tab-icon"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><span>Sinh viên, giảng viên</span></a>
-      <a class="audience-tab tone-cyan" id="tab-nghien-cuu" href="#nghien-cuu"><span class="audience-tab-icon"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span><span>Nhà nghiên cứu</span></a>
-    </nav>
-    <article class="audience-panel tone-blue" id="bac-si">
-      <div class="audience-content">
-        <div>
-          <h3>Bác sĩ chẩn đoán hình ảnh, ung bướu, thần kinh, phẫu thuật</h3>
-          <p>Cần xem nhanh khối u, ước lượng kích thước và có một bản khoanh vùng nháp để tham khảo, mà không phải đưa ảnh ra ngoài.</p>
-        </div>
-        <dl>
-          <dt>Nhu cầu</dt><dd>Khoanh vùng và đo khối u nhanh hơn vẽ tay; theo dõi tổn thương qua các lần chụp.</dd>
-          <dt>OmniSeg giúp</dt><dd>Bản nháp mask từ AI, thể tích và đường kính lớn nhất theo từng vùng, bản đồ không chắc chắn chỉ ra chỗ mô hình thiếu tin cậy, và công cụ sửa trực tiếp.</dd>
-          <dt>Cam kết</dt><dd>Chạy offline. Mọi kết quả AI được gắn nhãn “chưa duyệt”; quyết định lâm sàng vẫn thuộc về bác sĩ.</dd>
-        </dl>
+    <aside class="home-source">
+      <div>
+        <strong>Nguồn dữ liệu huấn luyện</strong>
+        <p>Hai mô hình sử dụng dữ liệu huấn luyện từ Medical Segmentation Decathlon.</p>
       </div>
-    </article>
-    <article class="audience-panel tone-green" id="co-so-y-te">
-      <div class="audience-content">
-        <div>
-          <h3>Bệnh viện, phòng khám, trung tâm chẩn đoán hình ảnh</h3>
-          <p>Có quy định chặt về dữ liệu bệnh nhân, nhiều nơi không có hạ tầng GPU hay đội ngũ IT chuyên về AI.</p>
-        </div>
-        <dl>
-          <dt>Nhu cầu</dt><dd>Công cụ AI dùng được trên máy tính sẵn có, không đưa dữ liệu ra khỏi cơ sở.</dd>
-          <dt>OmniSeg giúp</dt><dd>Cài trên máy trạm Windows hoặc Linux, chạy bằng CPU, không cần kết nối mạng hay máy chủ riêng.</dd>
-          <dt>Hợp tác</dt><dd>Chúng tôi muốn tìm cơ sở y tế sẵn sàng dùng thử và góp ý để đánh giá mô hình trên dữ liệu thực tế (xem mục Lộ trình).</dd>
-        </dl>
-      </div>
-    </article>
-    <article class="audience-panel tone-purple" id="sinh-vien">
-      <div class="audience-content">
-        <div>
-          <h3>Trường y, khoa y, giảng viên giải phẫu và chẩn đoán hình ảnh</h3>
-          <p>Cần một công cụ trực quan để học cấu trúc 3D và hiểu cách AI phân đoạn hoạt động.</p>
-        </div>
-        <dl>
-          <dt>Nhu cầu</dt><dd>Quan sát khối u theo ba mặt cắt và 3D; thực hành phân đoạn; hiểu các chỉ số như Dice và IoU.</dd>
-          <dt>OmniSeg giúp</dt><dd>Giao diện nhiều khung nhìn đồng bộ, cọ vẽ và tẩy có hoàn tác, so sánh mask của bạn với mask chuẩn bằng Dice/IoU, xuất mesh 3D (STL/PLY/OBJ) để minh họa bài giảng.</dd>
-          <dt>Dùng ở đâu</dt><dd>Lớp thực hành, bài tập, đồ án, câu lạc bộ nghiên cứu khoa học sinh viên.</dd>
-        </dl>
-      </div>
-    </article>
-    <article class="audience-panel tone-cyan" id="nghien-cuu">
-      <div class="audience-content">
-        <div>
-          <h3>Nhóm nghiên cứu ảnh y khoa, AI y tế, doanh nghiệp công nghệ y tế</h3>
-          <p>Cần nền tảng nhanh để thử mô hình trên dữ liệu của mình, và dễ mở rộng sang bài toán mới.</p>
-        </div>
-        <dl>
-          <dt>Nhu cầu</dt><dd>Tạo nhãn khởi đầu, kiểm tra kết quả mô hình, xuất số liệu để phân tích.</dd>
-          <dt>OmniSeg giúp</dt><dd>Xây trên nnU-Net v2 có kèm quy trình huấn luyện; mô hình mới được thêm theo cấu hình mà không phải viết lại ứng dụng; xuất mask giữ nguyên hướng và affine, báo cáo CSV/JSON.</dd>
-          <dt>Lưu ý</dt><dd>Mô hình hiện có mới đánh giá bằng pseudo-Dice lúc huấn luyện; chưa có đánh giá toàn khối hay trên dữ liệu ngoài.</dd>
-        </dl>
-      </div>
-    </article>
+      <a class="text-link" href="du-lieu/index.html">Xem dữ liệu và người đóng góp <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+    </aside>
   </div>
 </section>
 
-<section class="detail-band alt" id="lo-trinh">
+<section class="home-rollout home-journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="detail-heading">
-      <h2>Lộ trình phát triển</h2>
-      <p class="sub">Các hạng mục sắp tới chưa có lịch triển khai cụ thể.</p>
+      <h2 id="journey-title">Từ mở ảnh đến xuất kết quả</h2>
+      <a class="text-link" href="tinh-nang/index.html#giai-phap">Xem quy trình chi tiết <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
     </div>
-    <ol class="timeline">
-      <li class="tone-blue">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span>
-        <div><span class="tag">Đã có</span><h3>Nền tảng sản phẩm</h3></div>
-        <ul>
-          <li>Hai bài toán: u não (MRI), u gan (CT)</li>
-          <li>Xem 4 khung nhìn, 3D, DICOM/NIfTI</li>
-          <li>Chỉnh sửa mask, đo đạc, Dice/IoU</li>
-          <li>Xuất mask, mesh, báo cáo CSV/JSON</li>
-          <li>Bộ cài Windows, bản Linux, bản macOS (không kèm checkpoint)</li>
-        </ul>
-      </li>
-      <li class="tone-purple">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span>
-        <div><span class="tag">Tiếp theo</span><h3>Đánh giá và độ tin cậy</h3></div>
-        <ul>
-          <li>Đánh giá Dice trên toàn khối</li>
-          <li>Kiểm thử trên tập dữ liệu độc lập, bên ngoài tập huấn luyện</li>
-          <li>Chia tập theo bệnh nhân, ghi lại cấu hình và phần cứng</li>
-          <li>So sánh cấu hình 3D khi có đủ tài nguyên</li>
-        </ul>
-      </li>
-      <li class="tone-green">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span>
-        <div><span class="tag">Hướng tới</span><h3>Mở rộng</h3></div>
-        <ul>
-          <li>Thêm mô hình cho bộ phận và phương thức chụp khác</li>
-          <li>Hợp tác với cơ sở y tế, trường y để thử nghiệm</li>
-          <li>Giao diện lập trình để tích hợp vào quy trình có sẵn</li>
-        </ul>
-      </li>
+    <ol class="rollout-list">
+      <li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span><h3>Mở ảnh</h3><p>Chọn tệp NIfTI hoặc thư mục DICOM.</p></li>
+      <li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><h3>Chạy phân đoạn</h3><p>Nhập checkpoint phù hợp và chạy mô hình.</p></li>
+      <li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span><h3>Kiểm tra và sửa</h3><p>Rà soát các mặt cắt và chỉnh mask nếu cần.</p></li>
+      <li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span><h3>Đo và xuất</h3><p>Xuất mask, mesh 3D hoặc báo cáo.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="detail-band" id="tin-cay"><div class="wrap">
-  <div class="detail-heading">
-    <h2>Cam kết và minh bạch</h2>
-    <p class="sub">Những nguyên tắc OmniSeg theo đuổi, để cơ sở y tế và nhà nghiên cứu có thể đánh giá trước khi sử dụng.</p>
-  </div>
-  <div class="trust-layout">
-    <article class="source-panel tone-rose">
-      <div class="source-panel-heading">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span>
-        <h3>Nguồn gốc dữ liệu và công nghệ</h3>
-      </div>
-      <div class="source-panel-content">
-        <p>OmniSeg dùng <a href="https://helmholtz.software/software/nnu-net">nnU-Net v2</a> theo giấy phép <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. <a href="https://github.com/MIC-DKFZ/nnUNet">Mã nguồn và hướng dẫn</a> có trên GitHub.</p>
-        <h4>Dữ liệu huấn luyện <span class="small">(giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</span></h4>
-        <ul class="source-links">
-          <li><a href="http://medicaldecathlon.com/"><span>Trang gốc Medical Segmentation Decathlon (HTTP)</span><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
-          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9287542/#Sec17:~:text=Brain%3A%20The%20data%20set%20consists%20of%20750"><span>Mô tả dữ liệu u não MRI (Task 01)</span><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
-          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9287542/#Sec17:~:text=Liver%3A%20The%20data%20set%20consists%20of%20201"><span>Mô tả dữ liệu u gan CT (Task 03)</span><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
-        </ul>
-      </div>
-    </article>
-    <div class="commitments">
-      <article class="commitment tone-green">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-shield"></use></svg></span>
-        <div>
-          <h3>Bảo mật dữ liệu bệnh nhân</h3>
-          <p>Xử lý hoàn toàn trên máy của bạn. Ảnh y khoa không được tải lên máy chủ hay dịch vụ bên thứ ba.</p>
-        </div>
-      </article>
-      <article class="commitment tone-amber">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span>
-        <div>
-          <h3>Số liệu minh bạch</h3>
-          <p>Chỉ công bố các chỉ số đã đo được, kèm phạm vi áp dụng và hạn chế. Không đưa ra con số độ chính xác chưa được kiểm chứng.</p>
-        </div>
-      </article>
-      <article class="commitment tone-purple">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span>
-        <div>
-          <h3>Vai trò hỗ trợ, không thay thế</h3>
-          <p>Kết quả AI là bản nháp để chuyên gia xem xét và chỉnh sửa. Sản phẩm chưa phải thiết bị y tế và chưa dùng để chẩn đoán.</p>
-        </div>
-      </article>
-      <article class="commitment tone-blue">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span>
-        <div>
-          <h3>Hợp tác thử nghiệm</h3>
-          <p>Đang tiếp nhận hợp tác thử nghiệm với bệnh viện, trường y và nhóm nghiên cứu để đánh giá trên dữ liệu thực tế.</p>
-        </div>
-      </article>
-      <article class="commitment tone-cyan">
-        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-mail"></use></svg></span>
-        <div>
-          <h3>Hỗ trợ trực tiếp</h3>
-          <p>Mọi yêu cầu, báo lỗi và vấn đề bảo mật được tiếp nhận và phản hồi qua <a href="mailto:phantrungkien112010@gmail.com?subject=OmniSeg">email của nhóm</a>.</p>
-        </div>
-      </article>
+<section class="closing-cta home-cta" aria-labelledby="start-title">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="start-title">Dùng thử bộ khung OmniSeg</h2>
+      <p class="sub">Mở ảnh, nạp mask và khám phá các công cụ định lượng cùng bộ khung miễn phí.</p>
     </div>
-  </div>
-</div></section>
-
-<section class="detail-band alt" id="faq"><div class="wrap">
-  <div class="faq-grid">
-    <div class="detail-heading">
-      <h2>Câu hỏi thường gặp</h2>
-      <a class="text-link" href="#lien-he">Gửi câu hỏi cho nhóm <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
-    </div>
-
-    <div class="faq-list">
-    <details id="gioi-han">
-      <summary>OmniSeg có dùng để chẩn đoán được không?</summary>
-      <p>Không. Đây là sản phẩm thử nghiệm, chưa có thẩm định lâm sàng. Kết quả AI luôn được gắn nhãn là chưa duyệt trong ứng dụng.</p>
-    </details>
-    <details>
-      <summary>Dữ liệu bệnh nhân có bị gửi lên mạng không?</summary>
-      <p>Không. Ứng dụng chạy hoàn toàn trên máy bạn; phần mềm không cần máy chủ bên ngoài. Bản tải về không kèm checkpoint; bạn nhập mô hình ngay trong ứng dụng.</p>
-    </details>
-    <details>
-      <summary>Độ chính xác là bao nhiêu?</summary>
-      <p>Hiện chỉ có pseudo-Dice ghi trong lúc huấn luyện (u não 0,73 đến 0,87 tùy vùng; gan 0,96; ung thư gan 0,77). Chưa có đánh giá toàn khối hay trên dữ liệu ngoài, nên chúng tôi không đưa ra con số độ chính xác. Hãy luôn kiểm tra và sửa kết quả.</p>
-    </details>
-    <details>
-      <summary>Hỗ trợ định dạng ảnh nào?</summary>
-      <p>NIfTI (.nii, .nii.gz) và thư mục DICOM. Mô hình u não cần file 4D với bốn kênh đúng thứ tự FLAIR, T1w, T1gd, T2w; mô hình u gan cần khối CT 3D. nnU-Net tự lấy mẫu lại về spacing mục tiêu nhưng không tự đổi hướng hay đăng ký ảnh.</p>
-    </details>
-    <details>
-      <summary>Giá bao nhiêu?</summary>
-      <p>Phần mềm tải về miễn phí. Mỗi file checkpoint (một mô hình) giá 500.000 ₫; mua từ hai mô hình trở lên được giảm 10% (cả hai mô hình hiện có là 900.000 ₫). Huấn luyện mô hình riêng theo yêu cầu được báo giá theo từng dự án. Xem <a href="#bang-gia">bảng giá</a>.</p>
-    </details>
-    <details>
-      <summary>Có cần GPU không?</summary>
-      <p>Không bắt buộc. Chạy trên CPU vẫn được nhưng chậm hơn. Với GPU NVIDIA, một ca u não mất khoảng 20 giây trên laptop RTX 3050 4 GB.</p>
-    </details>
-    <details>
-      <summary>OmniSeg khác gì dịch vụ AI trên đám mây?</summary>
-      <p>OmniSeg chạy offline trên máy của bạn, nên ảnh bệnh nhân không phải tải lên máy chủ của bên thứ ba, không phụ thuộc đường truyền, và bạn sửa được mask ngay sau khi AI chạy.</p>
-    </details>
-    <details>
-      <summary>Có mở rộng sang bộ phận hoặc phương thức chụp khác được không?</summary>
-      <p>Có. Phần mềm được thiết kế để bổ sung mô hình mới mà không cần viết lại ứng dụng. Đây là một phần trong kế hoạch phát triển của nhóm.</p>
-    </details>
-    <details>
-      <summary>Cơ sở y tế hoặc trường học muốn dùng thử thì làm thế nào?</summary>
-      <p>Hãy liên hệ nhóm ở mục bên dưới. Chúng tôi đặc biệt muốn nghe góp ý từ bác sĩ và giảng viên để cải thiện sản phẩm.</p>
-    </details>
-    <details>
-      <summary>Trích dẫn thế nào khi dùng trong nghiên cứu?</summary>
-      <p>Phương pháp nền tảng là nnU-Net, hãy trích dẫn: Isensee et al., <i>nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation</i>, Nature Methods (2021), <a href="https://doi.org/10.1038/s41592-020-01008-z" rel="noopener">doi:10.1038/s41592-020-01008-z</a>, và bộ dữ liệu MSD: Antonelli et al., Nature Communications (2022), <a href="https://doi.org/10.1038/s41467-022-30695-9" rel="noopener">doi:10.1038/s41467-022-30695-9</a>.</p>
-    </details>
-    </div>
-  </div>
-  </div>
-</section>
-
-<section id="lien-he" class="contact closing-cta">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <h2>Cùng chúng tôi hoàn thiện OmniSeg</h2>
-        <p class="sub">Nhóm OmniSeg có mục tiêu đưa công cụ AI phân đoạn ảnh y khoa đến gần hơn với bác sĩ, sinh viên và nhà nghiên cứu. Bạn muốn dùng thử, góp ý, hợp tác hay tài trợ? Hãy liên hệ với chúng tôi.</p>
-        <div class="cta"><a class="btn" href="mailto:phantrungkien112010@gmail.com?subject=OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-mail"></use></svg> Gửi email cho nhóm</a><a class="btn ghost" href="#tai-ve"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg> Tải OmniSeg</a></div>
-        <p class="small">phantrungkien112010@gmail.com</p>
-      </div>
-      <div class="team">
-        <div class="member">
-          <span class="ava">PK</span>
-          <div><b>Phan Trung Kiên</b><span>Thành viên nhóm</span></div>
-        </div>
-        <div class="member">
-          <span class="ava ava2">BT</span>
-          <div><b>Trần Dương Bảo Thy</b><span>Thành viên nhóm</span></div>
-        </div>
-      </div>
+    <div class="cta">
+      <a class="btn" href="tai-ve/index.html"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg> Tải OmniSeg</a>
+      <a class="btn ghost" href="bang-gia/index.html">Xem các gói checkpoint</a>
     </div>
   </div>
 </section>
 </main>
 <dialog id="image-viewer" class="viewer" aria-labelledby="image-viewer-title">
   <div class="bar"><strong id="image-viewer-title">Giao diện OmniSeg</strong><form method="dialog"><button type="submit" autofocus>Đóng ảnh</button></form></div>
-  <img width="1400" height="844" alt="">
+  <img src="img/omniseg-analysis.webp" width="1400" height="844" alt="Bảng phân tích của OmniSeg" loading="lazy">
 </dialog>
 <dialog id="site-search" class="search-dialog" aria-labelledby="site-search-title">
   <div class="search-head"><h2 id="site-search-title">Tìm trên OmniSeg</h2><form method="dialog"><button type="submit" aria-label="Đóng tìm kiếm">×</button></form></div>
   <input type="search" aria-label="Từ khóa tìm kiếm" placeholder="Tìm nội dung…" autocomplete="off" autofocus>
   <p class="search-empty" role="status" hidden>Không tìm thấy kết quả.</p>
-  <ul><li><a href="#van-de"><strong>Giới thiệu</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#tinh-nang"><strong>Tính năng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#mo-hinh"><strong>Mô hình AI</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#bang-gia"><strong>Bảng giá</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#lien-he"><strong>Liên hệ</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#tai-ve"><strong>Tải về và cài đặt</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#so-sanh"><strong>So sánh các cách phân đoạn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#khach-hang"><strong>Đối tượng sử dụng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#lo-trinh"><strong>Lộ trình</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li><li><a href="#faq"><strong>Câu hỏi thường gặp</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li></ul>
+  <ul>
+    <li><a href="gioi-thieu/index.html"><strong>Giới thiệu OmniSeg</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="tinh-nang/index.html"><strong>Tính năng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="mo-hinh/index.html"><strong>Mô hình AI</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="tai-ve/index.html"><strong>Tải về và cài đặt</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="bang-gia/index.html"><strong>Bảng giá checkpoint</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="du-lieu/index.html#nguon-msd"><strong>Dữ liệu huấn luyện</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="du-lieu/index.html#nguoi-dong-gop"><strong>Người đóng góp dữ liệu MSD</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="du-lieu/index.html#giay-phep"><strong>Giấy phép và trích dẫn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="gioi-thieu/index.html#so-sanh"><strong>So sánh các cách phân đoạn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="gioi-thieu/index.html#khach-hang"><strong>Đối tượng sử dụng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="gioi-thieu/index.html#lo-trinh"><strong>Lộ trình phát triển</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="lien-he/index.html#faq"><strong>Câu hỏi thường gặp</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="lien-he/index.html"><strong>Liên hệ</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+  </ul>
 </dialog>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-main">
       <div>
-        <a class="brand" href="#top" aria-label="Về đầu trang OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+        <a class="brand" href="index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
           <span><strong>OmniSeg</strong><small>Phần mềm phân đoạn ảnh y khoa bằng AI</small></span>
         </a>
         <p>Sản phẩm thử nghiệm, không phải thiết bị y tế.</p>
       </div>
-      <nav aria-label="Điều hướng cuối trang"><a href="#tai-ve">Tải về</a><a href="#bang-gia">Bảng giá</a><a href="#tin-cay">Cam kết</a><a href="#faq">Câu hỏi thường gặp</a><a href="https://github.com/lethienphongthien-lang/ai-omniseg" rel="noopener">GitHub</a><a href="mailto:phantrungkien112010@gmail.com?subject=OmniSeg">Liên hệ</a></nav>
+      <nav aria-label="Điều hướng cuối trang">
+        <a href="tai-ve/index.html">Tải về</a>
+        <a href="bang-gia/index.html">Bảng giá</a>
+        <a href="lien-he/index.html#faq">Câu hỏi thường gặp</a>
+        <a href="du-lieu/index.html#giay-phep">Giấy phép và trích dẫn</a>
+        <a href="https://github.com/lethienphongthien-lang/ai-omniseg" rel="noopener">GitHub</a>
+      </nav>
     </div>
-    <p class="footer-credits small" id="giay-phep">
-      nnU-Net dùng giấy phép <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.
-      Dữ liệu huấn luyện Medical Segmentation Decathlon dùng giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-    </p>
   </div>
 </footer>
 </body>

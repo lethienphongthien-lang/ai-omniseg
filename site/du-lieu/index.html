@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dữ liệu, công nghệ và ghi công | OmniSeg</title>
+<meta name="description" content="Xem nguồn dữ liệu huấn luyện, vai trò của những người đóng góp cho Medical Segmentation Decathlon, giấy phép và bài báo gốc.">
+<link rel="canonical" href="https://lethienphongthien-lang.github.io/ai-omniseg/du-lieu/">
+<meta name="theme-color" content="#f7faff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniSeg">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Dữ liệu, công nghệ và ghi công | OmniSeg">
+<meta property="og:description" content="Xem nguồn dữ liệu huấn luyện, vai trò của những người đóng góp cho Medical Segmentation Decathlon, giấy phép và bài báo gốc.">
+<meta property="og:url" content="https://lethienphongthien-lang.github.io/ai-omniseg/du-lieu/">
+<meta property="og:image" content="https://lethienphongthien-lang.github.io/ai-omniseg/img/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (error) {}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+</head>
+<body id="top">
+<svg class="svg-definitions" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="glyph-brand" viewBox="0 0 64 64">
+    <path fill="currentColor" fill-rule="evenodd" d="M32 6a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm0 10a16 16 0 1 1 0 32 16 16 0 0 1 0-32z"/>
+    <path fill="currentColor" opacity=".36" d="M7 37a26 26 0 0 0 40 17l-6-8a16 16 0 0 1-24-9z"/>
+    <circle fill="var(--mark-book)" cx="40" cy="24" r="8"/>
+  </symbol>
+  <symbol id="glyph-brain" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M11.1 4.7a3.2 3.2 0 0 0-5.6-1.2 3.8 3.8 0 0 0-2.6 5.1 4.1 4.1 0 0 0 .8 7.2c.3 3.1 3.4 4.9 5.6 3.4.7-.5 1.8-1.8 1.8-3.1V4.7Z"/>
+    <path fill="currentColor" opacity=".65" d="M12.9 4.7a3.2 3.2 0 0 1 5.6-1.2 3.8 3.8 0 0 1 2.6 5.1 4.1 4.1 0 0 1-.8 7.2c-.3 3.1-3.4 4.9-5.6 3.4-.7-.5-1.8-1.8-1.8-3.1V4.7Z"/>
+    <path d="M5.9 8a2.3 2.3 0 0 1 2 2.2m-2.5 5c1.2 0 2-.4 2.4-1.3m10.3-5.9a2.3 2.3 0 0 0-2 2.2m2.5 5c-1.2 0-2-.4-2.4-1.3" stroke="var(--tile-bg, #fff)" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-liver" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 7.5c1.5-2.1 4.5-3.1 8.1-3 2.8 0 5.4 1 8.5.8 2.3-.2 3.3 1.5 2.2 3.6-.8 1.5-2.3 2.6-5.1 3.7-2.5.9-4.1 1.4-5.4 3.2-1.3 1.7-2.6 3-4.7 3.3-2 .3-3.1-.8-3.7-2.3C1.9 14 1 10.4 3 7.5Z"/>
+    <path fill="var(--tile-bg, #fff)" opacity=".45" d="M12 5c1.3 2.1 1.4 4 .4 6.2 2.3-1.4 5.8-1.6 7.2-4.2-2.8.2-5.1-1.3-7.6-2Z"/>
+    <path d="M11.3 9.4c.5 2.1-.2 4-2.1 5.6" fill="none" stroke="var(--tile-bg, #fff)" stroke-width="1.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-edit" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".65" d="M4 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+    <path fill="currentColor" d="m21.8 3.1.9.9a1.6 1.6 0 0 1 0 2.3L13.6 15.4l-4.6 1.2 1.2-4.6 9.3-8.9a1.6 1.6 0 0 1 2.3 0Z"/>
+    <path d="M5 17.4h2m-2-4h2m-2-4h6" stroke="var(--tile-bg, #fff)" stroke-width="1.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-chart" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".53" d="M5 13h3v5H5zm5-2h3v7h-3zm5-2h3v9h-3zm5-4h3v13h-3z"/>
+    <path fill="currentColor" d="M2 19h21v2H2zM2 12l6-5 5 1 5-4-2-.5.4-1.5L22 3l-1 5-1.5-.4.5-2-6.5 5L8.5 9l-5.4 4.6Z"/>
+  </symbol>
+  <symbol id="glyph-file" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M5 2h9l5 5v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/>
+    <path fill="var(--tile-bg, #fff)" opacity=".62" d="M14 3v5h4zM6 11h10v1.5H6zm0 3.5h10V16H6zm0 3.5h7v1.5H6z"/>
+  </symbol>
+  <symbol id="glyph-shield" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m12 2 9 3v6c0 5-3.5 9-9 11-5.5-2-9-6-9-11V5Z"/>
+    <path fill="white" opacity=".31" d="M12 4v16c4.2-1.9 7.2-5.4 7.2-9V6.3Z"/>
+    <path d="m8 12 2.5 2.5 5.5-5.7" fill="none" stroke="var(--tile-bg, #fff)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="glyph-layers" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".55" d="m2 16 2-1.1 8 4.4 8-4.4 2 1.1-10 5.6Zm0-4 2-1.1 8 4.4 8-4.4 2 1.1-10 5.6Z"/>
+    <path fill="currentColor" d="M2 8 12 2.4 22 8l-10 5.6Z"/>
+    <path fill="var(--tile-bg, #fff)" d="m5.8 8 6.2-3.5 6.2 3.5-6.2 3.5Z"/>
+  </symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>
+  </symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </symbol>
+  <symbol id="glyph-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15m-6-6 6 6-6 6"/>
+  </symbol>
+  <symbol id="glyph-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>
+  </symbol>
+</svg>
+<a class="skip" href="#noi-dung">Bỏ qua điều hướng</a>
+<header class="nav">
+  <div class="wrap nav-top">
+    <a class="brand" href="../index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+      <span><strong>OmniSeg</strong><small>Phân đoạn ảnh y khoa</small></span>
+    </a>
+    <nav class="main" aria-label="Điều hướng chính"><a href="../index.html">Trang chủ</a><a href="../gioi-thieu/index.html">Giới thiệu</a><a href="../tinh-nang/index.html">Tính năng</a><a href="../mo-hinh/index.html">Mô hình AI</a><a href="../du-lieu/index.html" aria-current="page">Dữ liệu</a><a href="../bang-gia/index.html">Bảng giá</a><a href="../lien-he/index.html">Liên hệ</a></nav>
+    <button class="nav-search" type="button" aria-label="Tìm trên OmniSeg" aria-haspopup="dialog" aria-controls="site-search" hidden><svg aria-hidden="true" width="24" height="24"><use href="#glyph-search"></use></svg></button>
+    <a class="btn sm nav-cta" href="../tai-ve/index.html" aria-label="Tải OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg><span>Tải về</span></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển chế độ sáng/tối"><span class="sun">☀</span><span class="moon">☾</span></button>
+  </div>
+  <nav class="navbar-mobile" aria-label="Điều hướng chính"><div class="wrap"><a href="../index.html">Trang chủ</a><a href="../gioi-thieu/index.html">Giới thiệu</a><a href="../tinh-nang/index.html">Tính năng</a><a href="../mo-hinh/index.html">Mô hình AI</a><a href="../du-lieu/index.html" aria-current="page">Dữ liệu</a><a href="../bang-gia/index.html">Bảng giá</a><a href="../lien-he/index.html">Liên hệ</a></div></nav>
+</header>
+<main id="noi-dung" tabindex="-1">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="hero-waves" aria-hidden="true"></div>
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-copy">
+      <nav class="page-crumbs" aria-label="Đường dẫn"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Dữ liệu</span></nav>
+      <h1 id="page-title">Dữ liệu, công&nbsp;nghệ và ghi công</h1>
+      <p class="lead">Xem nguồn dữ liệu huấn luyện, vai trò của những người đóng góp cho Medical Segmentation Decathlon, giấy phép và bài báo gốc.</p>
+      <nav class="page-jump" aria-label="Mục trên trang"><a href="#nguon-msd">Dữ liệu huấn luyện</a><a href="#nguoi-dong-gop">Người đóng góp</a><a href="#tin-cay">Cam kết</a><a href="#giay-phep">Giấy phép và trích dẫn</a></nav>
+    </div>
+    <aside class="page-panel" aria-label="Tập huấn luyện Medical Segmentation Decathlon">
+      <div class="page-datasets">
+        <a class="tone-blue" href="#msd-task01"><strong>484 <small>ca MRI</small></strong><span>Task 01 · U não</span></a>
+        <a class="tone-rose" href="#msd-task03"><strong>131 <small>ca CT</small></strong><span>Task 03 · U gan</span></a>
+      </div>
+      <div class="page-dataset-note">
+        <span>Số ca huấn luyện do MSD công bố</span>
+        <a class="text-link" href="#giay-phep">Giấy phép CC BY-SA 4.0 <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="detail-band" id="nguon-msd"><div class="wrap">
+  <div class="detail-heading">
+    <h2>Hai bộ dữ liệu huấn luyện</h2>
+    <p class="sub">OmniSeg dùng hai bài toán từ Medical Segmentation Decathlon (MSD). Các số bên dưới là số ca trong tập huấn luyện do MSD công bố.</p>
+  </div>
+  <div class="dataset-panels">
+    <article class="dataset-panel tone-blue" id="msd-task01">
+      <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brain"></use></svg></span>
+      <h3>U não trên MRI</h3>
+      <code>Task01_BrainTumour</code>
+      <dl>
+        <div><dt>Tập huấn luyện</dt><dd>484 ca MRI</dd></div>
+        <div><dt>Chuỗi ảnh</dt><dd>FLAIR, T1w, T1gd và T2w</dd></div>
+        <div><dt>Nhãn</dt><dd>Phù nề, vùng u ngấm thuốc và không ngấm thuốc</dd></div>
+        <div><dt>Nguồn</dt><dd>BraTS 2016 và 2017</dd></div>
+      </dl>
+      <a class="text-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9287542/#Sec17:~:text=Brain%3A%20The%20data%20set%20consists%20of%20750">Mô tả Task 01 trong bài báo MSD <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+    </article>
+    <article class="dataset-panel tone-rose" id="msd-task03">
+      <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-liver"></use></svg></span>
+      <h3>U gan trên CT</h3>
+      <code>Task03_Liver</code>
+      <dl>
+        <div><dt>Tập huấn luyện</dt><dd>131 ca CT</dd></div>
+        <div><dt>Ảnh</dt><dd>CT cản quang thì tĩnh mạch cửa, một kênh</dd></div>
+        <div><dt>Nhãn</dt><dd>Gan và tổn thương gan</dd></div>
+        <div><dt>Nguồn</dt><dd>Ca CT từ thử thách LiTS được đưa vào MSD</dd></div>
+      </dl>
+      <a class="text-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9287542/#Sec17:~:text=Liver%3A%20The%20data%20set%20consists%20of%20201">Mô tả Task 03 trong bài báo MSD <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+    </article>
+  </div>
+  <nav class="dataset-resources" aria-label="Nguồn dữ liệu MSD">
+    <a href="http://medicaldecathlon.com/">Trang gốc Medical Segmentation Decathlon (HTTP)</a>
+    <a href="https://registry.opendata.aws/msd/">Bản phân phối MSD trên AWS</a>
+    <a href="#giay-phep">Giấy phép và trích dẫn</a>
+  </nav>
+</div></section>
+
+<section class="detail-band alt" id="nguoi-dong-gop"><div class="wrap">
+  <div class="detail-heading">
+    <h2>Người đóng góp dữ liệu MSD</h2>
+    <p class="sub">Các vai trò và đơn vị dưới đây được ghi theo trang Medical Segmentation Decathlon, tập trung vào hai bộ dữ liệu OmniSeg sử dụng.</p>
+  </div>
+  <ul class="contributors">
+    <li class="contributor tone-blue">
+      <span class="contributor-avatar" aria-hidden="true">BM</span>
+      <div><h3>Bjoern Menze</h3><p class="contributor-affiliation">Technische Universität München</p><p>Đóng góp dữ liệu u não và u gan, tham gia nhóm thống kê và chỉ số đánh giá.</p></div>
+    </li>
+    <li class="contributor tone-purple">
+      <span class="contributor-avatar" aria-hidden="true">SB</span>
+      <div><h3>Spyridon Bakas</h3><p class="contributor-affiliation">University of Pennsylvania (CBICA)</p><p>Đóng góp dữ liệu u não cho Medical Segmentation Decathlon.</p></div>
+    </li>
+    <li class="contributor tone-cyan">
+      <span class="contributor-avatar" aria-hidden="true">MA</span>
+      <div><h3>Michela Antonelli</h3><p class="contributor-affiliation">University College London</p><p>Chuẩn bị dữ liệu, thiết lập hệ thống đánh giá và hỗ trợ vận hành thử thách.</p></div>
+    </li>
+    <li class="contributor tone-green">
+      <span class="contributor-avatar" aria-hidden="true">JC</span>
+      <div><h3>M. Jorge Cardoso</h3><p class="contributor-affiliation">King’s College London</p><p>Điều phối thử thách, thiết kế nghiên cứu và tiền xử lý dữ liệu.</p></div>
+    </li>
+  </ul>
+  <a class="text-link contributor-source" href="http://medicaldecathlon.com/#:~:text=Organising%20Team%20and%20Data%20Contributors">Xem danh sách đóng góp đầy đủ tại MSD (HTTP) <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a>
+</div></section>
+
+<section class="detail-band" id="tin-cay"><div class="wrap">
+  <div class="detail-heading">
+    <h2>Cam kết và minh bạch</h2>
+    <p class="sub">Những nguyên tắc OmniSeg theo đuổi, để cơ sở y tế và nhà nghiên cứu có thể đánh giá trước khi sử dụng.</p>
+  </div>
+  <div class="trust-layout">
+    <article class="source-panel tone-rose">
+      <div class="source-panel-heading">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span>
+        <h3>Nguồn gốc dữ liệu và công nghệ</h3>
+      </div>
+      <div class="source-panel-content">
+        <p>OmniSeg dùng <a href="https://helmholtz.software/software/nnu-net">nnU-Net v2</a> theo giấy phép <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. <a href="https://github.com/MIC-DKFZ/nnUNet">Mã nguồn và hướng dẫn</a> có trên GitHub.</p>
+        <p class="source-crosslink">Dữ liệu huấn luyện MSD dùng giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+        <p class="source-crosslink"><a class="text-link" href="#nguon-msd">Xem thông tin và nguồn tải dữ liệu MSD <svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></p>
+      </div>
+    </article>
+    <div class="commitments">
+      <article class="commitment tone-green">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-shield"></use></svg></span>
+        <div>
+          <h3>Bảo mật dữ liệu bệnh nhân</h3>
+          <p>Xử lý hoàn toàn trên máy của bạn. Ảnh y khoa không được tải lên máy chủ hay dịch vụ bên thứ ba.</p>
+        </div>
+      </article>
+      <article class="commitment tone-amber">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span>
+        <div>
+          <h3>Số liệu minh bạch</h3>
+          <p>Chỉ công bố các chỉ số đã đo được, kèm phạm vi áp dụng và hạn chế. Không đưa ra con số độ chính xác chưa được kiểm chứng.</p>
+        </div>
+      </article>
+      <article class="commitment tone-purple">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span>
+        <div>
+          <h3>Vai trò hỗ trợ, không thay thế</h3>
+          <p>Kết quả AI là bản nháp để chuyên gia xem xét và chỉnh sửa. Sản phẩm chưa phải thiết bị y tế và chưa dùng để chẩn đoán.</p>
+        </div>
+      </article>
+      <article class="commitment tone-blue">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span>
+        <div>
+          <h3>Hợp tác thử nghiệm</h3>
+          <p>Đang tiếp nhận hợp tác thử nghiệm với bệnh viện, trường y và nhóm nghiên cứu để đánh giá trên dữ liệu thực tế.</p>
+        </div>
+      </article>
+      <article class="commitment tone-cyan">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-mail"></use></svg></span>
+        <div>
+          <h3>Hỗ trợ trực tiếp</h3>
+          <p>Mọi yêu cầu, báo lỗi và vấn đề bảo mật được tiếp nhận và phản hồi qua <a href="mailto:phantrungkien112010@gmail.com?subject=OmniSeg">email của nhóm</a>.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="detail-band alt" id="giay-phep"><div class="wrap">
+  <div class="detail-heading"><h2>Giấy phép và trích dẫn</h2></div>
+  <div class="guide-rows">
+    <article class="guide-row"><h3>Dữ liệu Medical Segmentation Decathlon</h3><p>Task 01 và Task 03 được phát hành theo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Trích dẫn Antonelli và cộng sự, <a href="https://doi.org/10.1038/s41467-022-30695-9"><i>The Medical Segmentation Decathlon</i>, Nature Communications (2022)</a>.</p></article>
+    <article class="guide-row"><h3>Công nghệ nnU-Net</h3><p>Mã nguồn nnU-Net dùng <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Trích dẫn Isensee và cộng sự, <a href="https://doi.org/10.1038/s41592-020-01008-z"><i>nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation</i>, Nature Methods (2021)</a>.</p></article>
+  </div>
+</div></section>
+</main>
+<dialog id="site-search" class="search-dialog" aria-labelledby="site-search-title">
+  <div class="search-head"><h2 id="site-search-title">Tìm trên OmniSeg</h2><form method="dialog"><button type="submit" aria-label="Đóng tìm kiếm">×</button></form></div>
+  <input type="search" aria-label="Từ khóa tìm kiếm" placeholder="Tìm nội dung…" autocomplete="off" autofocus>
+  <p class="search-empty" role="status" hidden>Không tìm thấy kết quả.</p>
+  <ul>
+    <li><a href="../gioi-thieu/index.html"><strong>Giới thiệu OmniSeg</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../tinh-nang/index.html"><strong>Tính năng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../mo-hinh/index.html"><strong>Mô hình AI</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../tai-ve/index.html"><strong>Tải về và cài đặt</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../bang-gia/index.html"><strong>Bảng giá checkpoint</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="#nguon-msd"><strong>Dữ liệu huấn luyện</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="#nguoi-dong-gop"><strong>Người đóng góp dữ liệu MSD</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="#giay-phep"><strong>Giấy phép và trích dẫn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#so-sanh"><strong>So sánh các cách phân đoạn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#khach-hang"><strong>Đối tượng sử dụng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#lo-trinh"><strong>Lộ trình phát triển</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../lien-he/index.html#faq"><strong>Câu hỏi thường gặp</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../lien-he/index.html"><strong>Liên hệ</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+  </ul>
+</dialog>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="../index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+          <span><strong>OmniSeg</strong><small>Phần mềm phân đoạn ảnh y khoa bằng AI</small></span>
+        </a>
+        <p>Sản phẩm thử nghiệm, không phải thiết bị y tế.</p>
+      </div>
+      <nav aria-label="Điều hướng cuối trang">
+        <a href="../tai-ve/index.html">Tải về</a>
+        <a href="../bang-gia/index.html">Bảng giá</a>
+        <a href="../lien-he/index.html#faq">Câu hỏi thường gặp</a>
+        <a href="#giay-phep">Giấy phép và trích dẫn</a>
+        <a href="https://github.com/lethienphongthien-lang/ai-omniseg" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

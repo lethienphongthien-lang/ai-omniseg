@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính năng OmniSeg</title>
+<meta name="description" content="Mở ảnh MRI và CT, phân đoạn bằng nnU-Net, xem 3D, chỉnh sửa mask, đo đạc và xuất kết quả ngay trong cùng một ứng dụng.">
+<link rel="canonical" href="https://lethienphongthien-lang.github.io/ai-omniseg/tinh-nang/">
+<meta name="theme-color" content="#f7faff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniSeg">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tính năng OmniSeg">
+<meta property="og:description" content="Mở ảnh MRI và CT, phân đoạn bằng nnU-Net, xem 3D, chỉnh sửa mask, đo đạc và xuất kết quả ngay trong cùng một ứng dụng.">
+<meta property="og:url" content="https://lethienphongthien-lang.github.io/ai-omniseg/tinh-nang/">
+<meta property="og:image" content="https://lethienphongthien-lang.github.io/ai-omniseg/img/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (error) {}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+</head>
+<body id="top">
+<svg class="svg-definitions" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="glyph-brand" viewBox="0 0 64 64">
+    <path fill="currentColor" fill-rule="evenodd" d="M32 6a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm0 10a16 16 0 1 1 0 32 16 16 0 0 1 0-32z"/>
+    <path fill="currentColor" opacity=".36" d="M7 37a26 26 0 0 0 40 17l-6-8a16 16 0 0 1-24-9z"/>
+    <circle fill="var(--mark-book)" cx="40" cy="24" r="8"/>
+  </symbol>
+  <symbol id="glyph-box" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m12 2 10 5.3v9.4L12 22 2 16.7V7.3Z"/>
+    <path fill="var(--tile-bg, #fff)" opacity=".4" d="m4.4 8.6 6.8 3.7v7.3l-6.8-3.7zm8.4 3.7 6.8-3.7v7.3l-6.8 3.7z"/>
+    <path fill="var(--tile-bg, #fff)" d="m5 7.1 7-3.8 7 3.8-7 3.9Z"/>
+  </symbol>
+  <symbol id="glyph-edit" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".65" d="M4 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+    <path fill="currentColor" d="m21.8 3.1.9.9a1.6 1.6 0 0 1 0 2.3L13.6 15.4l-4.6 1.2 1.2-4.6 9.3-8.9a1.6 1.6 0 0 1 2.3 0Z"/>
+    <path d="M5 17.4h2m-2-4h2m-2-4h6" stroke="var(--tile-bg, #fff)" stroke-width="1.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-chart" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".53" d="M5 13h3v5H5zm5-2h3v7h-3zm5-2h3v9h-3zm5-4h3v13h-3z"/>
+    <path fill="currentColor" d="M2 19h21v2H2zM2 12l6-5 5 1 5-4-2-.5.4-1.5L22 3l-1 5-1.5-.4.5-2-6.5 5L8.5 9l-5.4 4.6Z"/>
+  </symbol>
+  <symbol id="glyph-file" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M5 2h9l5 5v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/>
+    <path fill="var(--tile-bg, #fff)" opacity=".62" d="M14 3v5h4zM6 11h10v1.5H6zm0 3.5h10V16H6zm0 3.5h7v1.5H6z"/>
+  </symbol>
+  <symbol id="glyph-layers" viewBox="0 0 24 24">
+    <path fill="currentColor" opacity=".55" d="m2 16 2-1.1 8 4.4 8-4.4 2 1.1-10 5.6Zm0-4 2-1.1 8 4.4 8-4.4 2 1.1-10 5.6Z"/>
+    <path fill="currentColor" d="M2 8 12 2.4 22 8l-10 5.6Z"/>
+    <path fill="var(--tile-bg, #fff)" d="m5.8 8 6.2-3.5 6.2 3.5-6.2 3.5Z"/>
+  </symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>
+  </symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </symbol>
+  <symbol id="glyph-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15m-6-6 6 6-6 6"/>
+  </symbol>
+</svg>
+<a class="skip" href="#noi-dung">Bỏ qua điều hướng</a>
+<header class="nav">
+  <div class="wrap nav-top">
+    <a class="brand" href="../index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+      <span><strong>OmniSeg</strong><small>Phân đoạn ảnh y khoa</small></span>
+    </a>
+    <nav class="main" aria-label="Điều hướng chính"><a href="../index.html">Trang chủ</a><a href="../gioi-thieu/index.html">Giới thiệu</a><a href="../tinh-nang/index.html" aria-current="page">Tính năng</a><a href="../mo-hinh/index.html">Mô hình AI</a><a href="../du-lieu/index.html">Dữ liệu</a><a href="../bang-gia/index.html">Bảng giá</a><a href="../lien-he/index.html">Liên hệ</a></nav>
+    <button class="nav-search" type="button" aria-label="Tìm trên OmniSeg" aria-haspopup="dialog" aria-controls="site-search" hidden><svg aria-hidden="true" width="24" height="24"><use href="#glyph-search"></use></svg></button>
+    <a class="btn sm nav-cta" href="../tai-ve/index.html" aria-label="Tải OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-download"></use></svg><span>Tải về</span></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển chế độ sáng/tối"><span class="sun">☀</span><span class="moon">☾</span></button>
+  </div>
+  <nav class="navbar-mobile" aria-label="Điều hướng chính"><div class="wrap"><a href="../index.html">Trang chủ</a><a href="../gioi-thieu/index.html">Giới thiệu</a><a href="../tinh-nang/index.html" aria-current="page">Tính năng</a><a href="../mo-hinh/index.html">Mô hình AI</a><a href="../du-lieu/index.html">Dữ liệu</a><a href="../bang-gia/index.html">Bảng giá</a><a href="../lien-he/index.html">Liên hệ</a></div></nav>
+</header>
+<main id="noi-dung" tabindex="-1">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="hero-waves" aria-hidden="true"></div>
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-copy">
+      <nav class="page-crumbs" aria-label="Đường dẫn"><a href="../index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tính năng</span></nav>
+      <h1 id="page-title">Tính năng OmniSeg</h1>
+      <p class="lead">Mở ảnh MRI và CT, phân đoạn bằng nnU-Net, xem 3D, chỉnh sửa mask, đo đạc và xuất kết quả ngay trong cùng một ứng dụng.</p>
+      <nav class="page-jump" aria-label="Mục trên trang"><a href="#phan-doan">Phân đoạn tự động</a><a href="#xem-3d">Xem 3D</a><a href="#dinh-luong">Chỉnh sửa và đo đạc</a><a href="#giai-phap">Quy trình</a></nav>
+    </div>
+    <figure class="page-screen">
+      <div class="page-screen-frame">
+        <img src="../img/omniseg-3d-brain.webp" width="1400" height="844" alt="Bề mặt u não hiển thị trong khung 3D bên cạnh các mặt cắt MRI" decoding="async">
+      </div>
+      <figcaption>Xem bề mặt 3D và các mặt cắt MRI trong cùng một cửa sổ.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="detail-band alt" id="tinh-nang"><div class="wrap">
+  <div class="detail-heading ruled-heading"><h2>Từ ảnh gốc đến kết quả phân đoạn</h2></div>
+
+  <div class="feature-list">
+    <article class="feature-row feature-lead" id="phan-doan">
+      <div class="feature-copy">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span>
+        <h3>Phân đoạn tự động bằng nnU-Net</h3>
+        <p>Chọn mô hình, bấm một nút. Ứng dụng tự chọn mô hình khớp với số kênh của ảnh và hiển thị mask chồng lên ảnh gốc.</p>
+        <ul class="ticks">
+          <li>U não trên MRI: phù nề, u không ngấm thuốc, u ngấm thuốc</li>
+          <li>U gan trên CT: gan và tổn thương</li>
+          <li>Bản đồ không chắc chắn (entropy) để biết chỗ nào mô hình thiếu tin cậy</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../img/omniseg-liver-segmentation.webp" class="zoom" data-zoom data-image-title="phân đoạn gan trên CT" aria-label="Phóng to ảnh phân đoạn gan trên CT"><img src="../img/omniseg-liver-segmentation.webp" width="1400" height="844" alt="OmniSeg phân đoạn gan và tổn thương trên ảnh CT" loading="lazy" decoding="async"></a>
+        <figcaption>Gan và tổn thương trên CT (ca ircadb_01, 3D-IRCADb-01). Ảnh minh họa giao diện, không phải bằng chứng về độ chính xác.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature-row feature-reverse" id="xem-3d">
+      <div class="feature-copy">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-box"></use></svg></span>
+        <h3>Xem 3D và đa mặt cắt</h3>
+        <p>Bốn khung nhìn (Axial, Coronal, Sagittal, 3D) với con trỏ đồng bộ, các bố cục 2×2, 1+3, 1×1 và thao tác chuột quen thuộc.</p>
+        <ul class="ticks">
+          <li>Chỉnh cửa sổ/mức xám, kéo, phóng to, thước đo</li>
+          <li>Bề mặt 3D của mask phủ lên ảnh gốc trong suốt</li>
+          <li>Mở file NIfTI (.nii, .nii.gz) hoặc thư mục DICOM, kéo thả vào cửa sổ</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../img/omniseg-3d-brain.webp" class="zoom" data-zoom data-image-title="bề mặt u não 3D" aria-label="Phóng to ảnh bề mặt u não 3D"><img src="../img/omniseg-3d-brain.webp" width="1400" height="844" alt="Hiển thị 3D các vùng u não trên khối ảnh MRI" loading="lazy" decoding="async"></a>
+        <figcaption>Ba vùng u não ở dạng bề mặt 3D (MSD BRATS_010).</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature-row feature-accent" id="dinh-luong">
+      <div class="feature-copy">
+        <span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span>
+        <h3>Chỉnh sửa và định lượng</h3>
+        <p>AI chỉ là bản nháp. Dùng cọ và tẩy (có hoàn tác) để sửa, rồi để phần mềm tính số liệu.</p>
+        <ul class="ticks">
+          <li>Thể tích, số thành phần rời, đường kính lớn nhất, cường độ trung bình theo từng vùng</li>
+          <li>Dice và IoU so với mask tham chiếu</li>
+          <li id="xuat-du-lieu">Xuất mask giữ nguyên hướng và affine, mesh STL/PLY/OBJ, báo cáo CSV/JSON</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../img/omniseg-analysis.webp" class="zoom" data-zoom data-image-title="bảng phân tích" aria-label="Phóng to ảnh bảng phân tích"><img src="../img/omniseg-analysis.webp" width="1400" height="844" alt="Tab Phân tích của OmniSeg hiển thị thể tích, đường kính và Dice so với mask tham chiếu" loading="lazy" decoding="async"></a>
+        <figcaption>Tab Phân tích: số liệu từng vùng và Dice/IoU. Dice của một ca không phản ánh độ chính xác của mô hình.</figcaption>
+      </figure>
+    </article>
+  </div>
+</div></section>
+
+<section class="home-rollout" id="giai-phap"><div class="wrap">
+  <div class="detail-heading ruled-heading"><h2>Quy trình làm việc</h2></div>
+  <ol class="rollout-list"><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-file"></use></svg></span><div><h3>Mở ảnh</h3><p>NIfTI hoặc thư mục DICOM bằng nút Mở hoặc kéo thả vào cửa sổ.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-layers"></use></svg></span><div><h3>Chạy AI</h3><p>Bằng một nút. Phần mềm tự chọn mô hình phù hợp với ảnh.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-edit"></use></svg></span><div><h3>Kiểm tra và sửa</h3><p>Bằng cọ vẽ, tẩy, thước đo; xem cả ba mặt cắt và 3D.</p></div></li><li><span class="icon-tile"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-chart"></use></svg></span><div><h3>Đo và xuất</h3><p>Thể tích, đường kính, mask, mesh 3D hoặc báo cáo CSV/JSON.</p></div></li></ol>
+</div></section>
+</main>
+<dialog id="image-viewer" class="viewer" aria-labelledby="image-viewer-title">
+  <div class="bar"><strong id="image-viewer-title">Giao diện OmniSeg</strong><form method="dialog"><button type="submit" autofocus>Đóng ảnh</button></form></div>
+  <img width="1400" height="844" alt="">
+</dialog>
+<dialog id="site-search" class="search-dialog" aria-labelledby="site-search-title">
+  <div class="search-head"><h2 id="site-search-title">Tìm trên OmniSeg</h2><form method="dialog"><button type="submit" aria-label="Đóng tìm kiếm">×</button></form></div>
+  <input type="search" aria-label="Từ khóa tìm kiếm" placeholder="Tìm nội dung…" autocomplete="off" autofocus>
+  <p class="search-empty" role="status" hidden>Không tìm thấy kết quả.</p>
+  <ul>
+    <li><a href="../gioi-thieu/index.html"><strong>Giới thiệu OmniSeg</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../tinh-nang/index.html"><strong>Tính năng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../mo-hinh/index.html"><strong>Mô hình AI</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../tai-ve/index.html"><strong>Tải về và cài đặt</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../bang-gia/index.html"><strong>Bảng giá checkpoint</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../du-lieu/index.html#nguon-msd"><strong>Dữ liệu huấn luyện</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../du-lieu/index.html#nguoi-dong-gop"><strong>Người đóng góp dữ liệu MSD</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../du-lieu/index.html#giay-phep"><strong>Giấy phép và trích dẫn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#so-sanh"><strong>So sánh các cách phân đoạn</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#khach-hang"><strong>Đối tượng sử dụng</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../gioi-thieu/index.html#lo-trinh"><strong>Lộ trình phát triển</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../lien-he/index.html#faq"><strong>Câu hỏi thường gặp</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+    <li><a href="../lien-he/index.html"><strong>Liên hệ</strong><svg aria-hidden="true" width="24" height="24"><use href="#glyph-arrow"></use></svg></a></li>
+  </ul>
+</dialog>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="../index.html" aria-label="Trang chủ OmniSeg"><svg aria-hidden="true" width="24" height="24"><use href="#glyph-brand"></use></svg>
+          <span><strong>OmniSeg</strong><small>Phần mềm phân đoạn ảnh y khoa bằng AI</small></span>
+        </a>
+        <p>Sản phẩm thử nghiệm, không phải thiết bị y tế.</p>
+      </div>
+      <nav aria-label="Điều hướng cuối trang">
+        <a href="../tai-ve/index.html">Tải về</a>
+        <a href="../bang-gia/index.html">Bảng giá</a>
+        <a href="../lien-he/index.html#faq">Câu hỏi thường gặp</a>
+        <a href="../du-lieu/index.html#giay-phep">Giấy phép và trích dẫn</a>
+        <a href="https://github.com/lethienphongthien-lang/ai-omniseg" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -16,6 +16,14 @@ if (themeToggle) {
   });
 }
 
+const currentMobileLink = document.querySelector('.navbar-mobile a[aria-current="page"]');
+if (currentMobileLink) {
+  const menu = currentMobileLink.closest(".navbar-mobile");
+  const link = currentMobileLink.getBoundingClientRect();
+  const viewport = menu.getBoundingClientRect();
+  menu.scrollLeft += link.left - viewport.left + (link.width - viewport.width) / 2;
+}
+
 const search = document.querySelector("#site-search");
 const openSearch = document.querySelector(".nav-search");
 if (search && openSearch && typeof search.showModal === "function") {
@@ -70,14 +78,25 @@ if (viewer && typeof viewer.showModal === "function") {
   viewer.addEventListener("close", () => opener?.focus());
 }
 
-const navLinks = document.querySelectorAll(".nav nav a");
+const legacySections = {
+  "gioi-thieu": ["van-de", "so-sanh", "khach-hang", "bac-si", "co-so-y-te", "sinh-vien", "nghien-cuu", "lo-trinh"],
+  "tinh-nang": ["tinh-nang", "giai-phap", "phan-doan", "xem-3d", "dinh-luong", "xuat-du-lieu"],
+  "mo-hinh": ["mo-hinh", "mo-hinh-nao", "mo-hinh-gan"],
+  "du-lieu": ["tin-cay", "giay-phep"],
+  "tai-ve": ["tai-ve"],
+  "bang-gia": ["bang-gia"],
+  "lien-he": ["lien-he", "faq", "gioi-han"],
+};
+
 const updateLocation = () => {
-  const hash = location.hash || "#top";
-  for (const link of navLinks) {
-    if (link.hash === hash) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+  const anchor = location.hash.slice(1);
+  const target = document.getElementById(anchor);
+  if (target && anchor === "gioi-han") target.open = true;
+
+  if (!target && document.body.hasAttribute("data-site-home")) {
+    const destination = Object.keys(legacySections).find((route) => legacySections[route].includes(anchor));
+    if (destination) location.replace(destination + "/index.html" + location.hash);
   }
-  if (hash === "#gioi-han") document.getElementById("gioi-han").open = true;
 };
 window.addEventListener("hashchange", updateLocation);
 updateLocation();
