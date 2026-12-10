@@ -71,12 +71,80 @@ if (viewer && typeof viewer.showModal === "function") {
 }
 
 const navLinks = document.querySelectorAll(".nav nav a");
-const updateNavigation = () => {
+const updateLocation = () => {
   const hash = location.hash || "#top";
   for (const link of navLinks) {
     if (link.hash === hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
+  if (hash === "#gioi-han") document.getElementById("gioi-han").open = true;
 };
-window.addEventListener("hashchange", updateNavigation);
-updateNavigation();
+window.addEventListener("hashchange", updateLocation);
+updateLocation();
+
+const audienceTabs = document.querySelector(".audience-tabs");
+if (audienceTabs) {
+  const tabs = [...audienceTabs.querySelectorAll(".audience-tab")];
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  audienceTabs.setAttribute("role", "tablist");
+
+  const selectAudience = (selected) => {
+    tabs.forEach((tab, index) => {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[index].hidden = !active;
+    });
+  };
+
+  const activateAudience = (tab) => {
+    selectAudience(tab);
+    history.replaceState(history.state, "", tab.hash);
+    updateLocation();
+  };
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+
+    tab.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activateAudience(tab);
+    });
+
+    tab.addEventListener("keydown", (event) => {
+      const positions = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (event.key === " ") {
+        event.preventDefault();
+        activateAudience(tab);
+      } else if (Object.hasOwn(positions, event.key)) {
+        event.preventDefault();
+        const next = tabs[positions[event.key]];
+        activateAudience(next);
+        next.focus();
+      }
+    });
+  });
+
+  const linkedAudience = () => tabs.find((tab) => tab.hash === location.hash);
+  selectAudience(linkedAudience() || tabs[0]);
+
+  window.addEventListener("hashchange", () => {
+    const tab = linkedAudience();
+    if (!tab) return;
+    const panel = document.getElementById(tab.hash.slice(1));
+    const wasHidden = panel.hidden;
+    selectAudience(tab);
+    if (wasHidden) panel.scrollIntoView({ block: "nearest" });
+  });
+}
