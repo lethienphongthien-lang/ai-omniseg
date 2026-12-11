@@ -614,6 +614,8 @@ thead th.us { color: var(--accent2); }
   line-height: 1.42;
 }
 .pricing-card .ticks li { padding-left: 20px; }
+.pricing-card .sold-count { margin: auto 0 8px; text-align: center; color: var(--muted); }
+.pricing-card .sold-count + .btn { margin-top: 0; }
 .pricing-card .btn {
   margin-top: auto;
   padding: 9px 14px;

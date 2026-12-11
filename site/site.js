@@ -167,3 +167,29 @@ if (audienceTabs) {
     if (wasHidden) panel.scrollIntoView({ block: "nearest" });
   });
 }
+
+// Đếm lượt tải Windows: mốc cố định + download_count của GitHub Releases (công khai, tự +1 mỗi lượt tải).
+const downloadCount = document.querySelector("[data-download-count=windows]");
+if (downloadCount) {
+  const base = Number(downloadCount.dataset.base) || 0;
+  const show = (extra) => {
+    downloadCount.querySelector("b").textContent = (base + extra).toLocaleString("vi-VN");
+  };
+  let cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem("dl-windows")); } catch (e) {}
+  if (cached && Date.now() - cached.t < 600000) {
+    show(cached.n);
+  } else {
+    fetch("https://api.github.com/repos/lethienphongthien-lang/ai-omniseg/releases?per_page=100", { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((releases) => {
+        let n = 0;
+        for (const rel of releases) for (const a of rel.assets) {
+          if (/^OmniSeg-Setup\.exe$|^OmniSeg-windows\.zip$/.test(a.name)) n += a.download_count;
+        }
+        try { sessionStorage.setItem("dl-windows", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+        show(n);
+      })
+      .catch(() => {});
+  }
+}
