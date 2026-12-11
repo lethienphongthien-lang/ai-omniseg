@@ -8,7 +8,7 @@ root = Path(SPECPATH).resolve().parent
 
 # nnU-Net finds trainers/plans by scanning its own packages, so ship them whole (opt-in: only when installed).
 extra_datas, extra_binaries, extra_hidden = [], [], []
-for package in ('nnunetv2', 'dynamic_network_architectures', 'batchgenerators', 'batchgeneratorsv2', 'acvl_utils'):
+for package in ('nnunetv2', 'dynamic_network_architectures', 'batchgenerators', 'batchgeneratorsv2', 'acvl_utils', 'torchvision'):
     try:
         d, b, h = collect_all(package)
     except Exception:

@@ -32,8 +32,10 @@ jobs:
       - name: Install CPU PyTorch and nnU-Net (runtime only, no checkpoints are bundled)
         if: runner.os != 'macOS'
         run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          # keep torch and torchvision on the same CPU index
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           python -m pip install nnunetv2==2.8.1
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - run: python -m PyInstaller omniseg/omniseg.spec --distpath dist --workpath build --noconfirm
       - name: Smoke test the packaged predictor
         if: runner.os != 'macOS'
@@ -41,6 +43,8 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/OmniSeg/OmniSeg.exe; else exe=dist/OmniSeg/OmniSeg; fi
           "$exe" --nnunet-predict -h
+          # full trainer-module scan + torchvision ops (the path that failed with torchvision::nms)
+          "$exe" --nnunet-selftest
       - name: Zip the build
         shell: bash
         run: |
